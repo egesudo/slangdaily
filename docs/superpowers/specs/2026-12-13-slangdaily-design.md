@@ -359,7 +359,9 @@ Kept in `practiceSessions`, separate from content. The server holds no conversat
 
 ### 13.2 Model settings
 - `model: "claude-haiku-5-5"` ($0.10 / $0.50 per million input/output tokens).
-- `output_config: { effort: "low" }`: chat-style work; thinking stays adaptive (default).
+- `output_config: { effort: "low" }` and `thinking: { type: "disabled" }`: chat-style work. The
+  client keeps only message text, so no thinking blocks would be replayed; disabling thinking
+  (allowed on Haiku 5.5 at effort `high` or below) avoids history-check errors and saves tokens.
 - System prompt is fixed text (persona, rules, mode instructions, feedback rubric), placed first
   and long enough (> 512 tokens) to be cached; the selected expression's content goes in the first
   user turn, not the system prompt, so the cached prefix is identical for every user.
