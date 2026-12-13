@@ -15,7 +15,7 @@ export function FavoriteButton({ expressionId }: { expressionId: string }) {
       aria-pressed={isFav}
       onClick={() => void store.toggleFavorite(expressionId)}
     >
-      <Heart size={22} aria-hidden="true" className={isFav ? "fill-current" : ""} />
+      <Heart size={20} aria-hidden="true" className={isFav ? "fill-current" : ""} />
     </IconButton>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Flame, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
+import { LogoMark, StreakFlame } from "@/components/icons/BrandIcons";
 import { getAllExpressions } from "@/content";
 import { computeStats } from "@/lib/stats";
 import { useToday } from "@/lib/useToday";
@@ -27,7 +28,7 @@ function Streak() {
       aria-label={`Seri: ${streak} gün`}
       className="inline-flex min-h-11 items-center gap-1 text-body font-semibold text-ink"
     >
-      <Flame size={20} aria-hidden="true" />
+      <StreakFlame size={20} />
       {streak}
     </span>
   );
@@ -40,7 +41,8 @@ export function Header() {
         href="/"
         className="flex min-h-11 items-center font-heading text-h2 font-bold tracking-tight text-ink"
       >
-        SlangDaily
+        <LogoMark size={28} />
+        <span className="ml-2">SlangDaily</span>
       </Link>
       <div className="flex items-center gap-1">
         <Streak />
@@ -49,7 +51,7 @@ export function Header() {
           aria-label="Ayarlar"
           className="flex size-11 items-center justify-center rounded-button text-ink"
         >
-          <Settings size={22} aria-hidden="true" />
+          <Settings size={20} aria-hidden="true" />
         </Link>
       </div>
     </header>

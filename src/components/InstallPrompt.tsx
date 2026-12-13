@@ -78,7 +78,7 @@ export function InstallPrompt() {
       className="fixed inset-x-0 bottom-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+8px)] z-30 mx-auto w-full max-w-[560px] px-4"
     >
       <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-4">
-        <Download size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-accent-text" />
+        <Download size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-accent-text" />
         <div className="flex-1">
           <p className="font-semibold">SlangDaily&apos;yi ana ekrana ekle</p>
           {ios ? (

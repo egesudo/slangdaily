@@ -44,7 +44,7 @@ export function TabBar() {
                   active ? "bg-accent text-on-accent" : "text-muted"
                 }`}
               >
-                <Icon size={20} aria-hidden="true" />
+                <Icon size={24} aria-hidden="true" />
                 <span className="max-w-full truncate">{label}</span>
               </Link>
             </li>
