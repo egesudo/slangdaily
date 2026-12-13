@@ -14,7 +14,7 @@ import {
 const TABS: { id: string; href: string; label: string; Icon: LucideIcon }[] = [
   { id: "today", href: "/", label: "Bugün", Icon: Sun },
   { id: "explore", href: "/explore", label: "Keşfet", Icon: Search },
-  { id: "vocab", href: "/vocab", label: "Kelimelerim", Icon: BookMarked },
+  { id: "vocab", href: "/vocab", label: "Kelimeler", Icon: BookMarked },
   { id: "practice", href: "/practice", label: "Pratik", Icon: MessagesSquare },
   { id: "progress", href: "/progress", label: "İlerleme", Icon: BarChart3 },
 ];
