@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/shell/Header";
 import { TabBar } from "@/components/shell/TabBar";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { StoreProvider } from "@/store/provider";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -47,11 +48,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        <div className="mx-auto min-h-dvh w-full max-w-[560px] px-4 pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+16px)]">
-          <Header />
-          <main>{children}</main>
-        </div>
-        <TabBar />
+        <StoreProvider>
+          <div className="mx-auto min-h-dvh w-full max-w-[560px] px-4 pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+16px)]">
+            <Header />
+            <main>{children}</main>
+          </div>
+          <TabBar />
+        </StoreProvider>
       </body>
     </html>
   );

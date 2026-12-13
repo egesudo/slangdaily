@@ -40,7 +40,7 @@ export function TabBar() {
                 href={href}
                 data-testid={`tab-${id}`}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-button px-1 py-1 text-[11px] font-semibold leading-tight transition-colors duration-(--dur-fast) ${
+                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-button px-1 py-1 text-micro font-semibold transition-colors duration-(--dur-fast) ${
                   active ? "bg-accent text-on-accent" : "text-muted"
                 }`}
               >
