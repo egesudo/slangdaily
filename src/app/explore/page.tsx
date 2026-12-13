@@ -3,9 +3,12 @@
 import { Suspense, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
+import { CategoryIcon } from "@/components/icons/CategoryIcon";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
 import { CATEGORY_BG } from "@/components/ui/CategoryChip";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { SkeletonRows } from "@/components/ui/Skeleton";
+import { StaggerList } from "@/components/ui/StaggerList";
 import { Segmented } from "@/components/ui/Segmented";
 import { CATEGORIES, CATEGORY_LABELS_TR, getAllExpressions, type Category } from "@/content";
 import { searchExpressions, type StatusFilter } from "@/lib/search";
@@ -96,12 +99,13 @@ function Explore() {
             data-testid={`cat-${c}`}
             aria-pressed={category === c}
             onClick={() => update({ cat: category === c ? undefined : c })}
-            className={`min-h-11 shrink-0 rounded-full border px-4 text-small font-semibold ${
+            className={`press inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-small font-semibold ${
               category === c
                 ? `border-ink text-cat-ink ${CATEGORY_BG[c]}`
                 : "border-border bg-surface text-ink"
             }`}
           >
+            <CategoryIcon category={c} size={16} className="shrink-0" />
             {CATEGORY_LABELS_TR[c]}
           </button>
         ))}
@@ -112,6 +116,7 @@ function Explore() {
         value={status}
         onChange={(v) => update({ status: v === "all" ? undefined : v })}
       />
+      {!results && <SkeletonRows />}
       {results && (
         <>
           <p data-testid="result-count" className="text-small text-muted">
@@ -124,11 +129,11 @@ function Explore() {
               body="Aramayı ya da filtreleri değiştirmeyi dene."
             />
           ) : (
-            <div className="flex flex-col gap-2">
+            <StaggerList className="flex flex-col gap-2">
               {results.map((e) => (
                 <ExpressionRow key={e.id} expression={e} />
               ))}
-            </div>
+            </StaggerList>
           )}
         </>
       )}
@@ -138,7 +143,7 @@ function Explore() {
 
 export default function ExplorePage() {
   return (
-    <Suspense fallback={<div aria-busy="true" />}>
+    <Suspense fallback={<SkeletonRows />}>
       <Explore />
     </Suspense>
   );

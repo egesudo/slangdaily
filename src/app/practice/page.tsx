@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { WifiOff } from "lucide-react";
 import { ChatThread } from "@/components/practice/ChatThread";
 import { ExpressionPicker } from "@/components/practice/ExpressionPicker";
+import { SkeletonRows } from "@/components/ui/Skeleton";
 import { InviteCodeForm } from "@/components/practice/InviteCodeForm";
 import { MessageInput } from "@/components/practice/MessageInput";
 import { ModePicker } from "@/components/practice/ModePicker";
@@ -218,7 +219,7 @@ function Practice() {
     setCodeError(undefined);
   }
 
-  if (!loaded) return <div aria-busy="true" />;
+  if (!loaded) return <SkeletonRows count={3} />;
 
   const header = (
     <div className="flex items-center justify-between gap-2">
@@ -235,7 +236,7 @@ function Practice() {
     return (
       <section className="flex flex-col gap-4">
         {header}
-        <InviteCodeForm message={codeError} onSave={(v) => void saveCode(v)} />
+        <InviteCodeForm message={codeError} onSave={(v) => saveCode(v)} />
       </section>
     );
   }
@@ -324,6 +325,7 @@ function Practice() {
             </p>
           )}
           <MessageInput
+            loading={pending}
             disabled={pending || !!blockedMsg || (!!error && chat.messages[chat.messages.length - 1].role === "user")}
             onSend={(t) => send(t, chat)}
           />
@@ -335,7 +337,7 @@ function Practice() {
 
 export default function PracticePage() {
   return (
-    <Suspense fallback={<div aria-busy="true" />}>
+    <Suspense fallback={<SkeletonRows count={3} />}>
       <Practice />
     </Suspense>
   );

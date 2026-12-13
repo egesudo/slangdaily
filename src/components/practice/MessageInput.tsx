@@ -6,10 +6,12 @@ import { MAX_MESSAGE_CHARS } from "@/practice/types";
 
 export function MessageInput({
   disabled,
+  loading = false,
   placeholder = "İngilizce yaz…",
   onSend,
 }: {
   disabled: boolean;
+  loading?: boolean;
   placeholder?: string;
   onSend: (text: string) => void;
 }) {
@@ -55,11 +57,18 @@ export function MessageInput({
           type="button"
           data-testid="chat-send"
           aria-label="Gönder"
-          disabled={!canSend}
+          disabled={!canSend || loading}
+          aria-busy={loading || undefined}
           onClick={submit}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-button border-2 border-ink bg-accent text-on-accent disabled:opacity-40"
+          className={`press inline-flex size-11 shrink-0 items-center justify-center rounded-button border-2 border-ink bg-accent text-on-accent ${
+            loading ? "" : "disabled:opacity-40"
+          }`}
         >
-          <SendHorizontal size={20} aria-hidden="true" />
+          {loading ? (
+            <span data-testid="btn-spinner" aria-hidden="true" className="spinner size-5" />
+          ) : (
+            <SendHorizontal size={20} aria-hidden="true" />
+          )}
         </button>
       </div>
     </div>

@@ -5,6 +5,8 @@ import { ExpressionRow } from "@/components/learn/ExpressionRow";
 import { FavoriteButton } from "@/components/learn/FavoriteButton";
 import { StatusToggle } from "@/components/learn/StatusToggle";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { SkeletonRows } from "@/components/ui/Skeleton";
+import { StaggerList } from "@/components/ui/StaggerList";
 import { Segmented } from "@/components/ui/Segmented";
 import { getAllExpressions, getExpressions } from "@/content";
 import { useToday } from "@/lib/useToday";
@@ -29,7 +31,7 @@ export default function VocabPage() {
   const assignments = useAssignments();
   const [tab, setTab] = useState<Tab>("learned");
 
-  if (!statusMap || !favorites || !assignments) return <div aria-busy="true" />;
+  if (!statusMap || !favorites || !assignments) return <SkeletonRows />;
 
   const all = getAllExpressions();
   const lists = deriveVocabLists({
@@ -57,7 +59,7 @@ export default function VocabPage() {
       {items.length === 0 ? (
         <EmptyState illustration="vocab" title={EMPTY[tab].title} body={EMPTY[tab].body} />
       ) : (
-        <ul className="flex flex-col gap-3">
+        <StaggerList as="ul" className="flex flex-col gap-3">
           {items.map((e) => (
             <li key={e.id} className="flex flex-col gap-2">
               <ExpressionRow expression={e} />
@@ -67,7 +69,7 @@ export default function VocabPage() {
               </div>
             </li>
           ))}
-        </ul>
+        </StaggerList>
       )}
     </section>
   );

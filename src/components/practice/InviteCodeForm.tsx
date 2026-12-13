@@ -8,15 +8,19 @@ export function InviteCodeForm({
   onSave,
 }: {
   message?: string;
-  onSave: (code: string) => void;
+  onSave: (code: string) => void | Promise<void>;
 }) {
   const [code, setCode] = useState("");
+  const [saving, setSaving] = useState(false);
   return (
     <form
       className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4"
       onSubmit={(e) => {
         e.preventDefault();
-        if (code.trim()) onSave(code.trim());
+        if (!code.trim() || saving) return;
+        setSaving(true);
+        // onSave may be async; re-enable once it settles (a rejected code returns here).
+        void Promise.resolve(onSave(code.trim())).finally(() => setSaving(false));
       }}
     >
       <h2 className="font-heading text-h2 font-semibold">Davet kodu</h2>
@@ -40,7 +44,7 @@ export function InviteCodeForm({
           className="min-h-11 rounded-button border border-border bg-bg px-3 text-body"
         />
       </label>
-      <Button type="submit" variant="primary" data-testid="invite-save">
+      <Button type="submit" variant="primary" data-testid="invite-save" loading={saving}>
         Kaydet
       </Button>
     </form>

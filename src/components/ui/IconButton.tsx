@@ -10,7 +10,7 @@ export function IconButton({
     <button
       type={type}
       aria-label={ariaLabel}
-      className={`inline-flex size-11 items-center justify-center rounded-button text-ink transition-colors duration-(--dur-fast) ${className}`}
+      className={`inline-flex size-11 items-center justify-center rounded-button text-ink press ${className}`}
       {...rest}
     />
   );
