@@ -18,6 +18,14 @@ test("shows an empty state", async ({ page }) => {
   await expect(page.getByText("Sonuç yok")).toBeVisible();
 });
 
+test("no results shows the search illustration", async ({ page }) => {
+  await page.goto("/explore");
+  await page.getByTestId("search").fill("zzzzqq");
+  const empty = page.locator('[data-testid=empty-state][data-illustration=search]');
+  await expect(empty).toBeVisible();
+  await expect(empty).toContainText("Sonuç yok");
+});
+
 test("category chip shows only that category", async ({ page }) => {
   await page.goto("/explore");
   await page.getByTestId("cat-gaming").click();

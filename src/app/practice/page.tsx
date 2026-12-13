@@ -10,6 +10,7 @@ import { MessageInput } from "@/components/practice/MessageInput";
 import { ModePicker } from "@/components/practice/ModePicker";
 import { Button } from "@/components/ui/Button";
 import { CategoryDot } from "@/components/ui/CategoryChip";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { getAllExpressions, getExpression } from "@/content";
 import { localDateKey } from "@/lib/dates";
 import { useToday, useTodayAssignment } from "@/lib/useToday";
@@ -243,7 +244,7 @@ function Practice() {
     return (
       <section className="flex flex-col gap-4">
         {header}
-        <p className="text-muted">Yapay zekâ ile İngilizce argo pratiği yap.</p>
+        <EmptyState illustration="practice" title="Pratik yap" body="Yapay zekâ ile İngilizce argo pratiği yap." />
         <ModePicker onPick={pickMode} />
       </section>
     );

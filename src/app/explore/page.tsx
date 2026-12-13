@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
 import { CATEGORY_BG } from "@/components/ui/CategoryChip";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { Segmented } from "@/components/ui/Segmented";
 import { CATEGORIES, CATEGORY_LABELS_TR, getAllExpressions, type Category } from "@/content";
 import { searchExpressions, type StatusFilter } from "@/lib/search";
@@ -117,7 +118,11 @@ function Explore() {
             {results.length} sonuç
           </p>
           {results.length === 0 ? (
-            <p className="py-6 text-center text-muted">Sonuç yok</p>
+            <EmptyState
+              illustration="search"
+              title="Sonuç yok"
+              body="Aramayı ya da filtreleri değiştirmeyi dene."
+            />
           ) : (
             <div className="flex flex-col gap-2">
               {results.map((e) => (

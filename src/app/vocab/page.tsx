@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
 import { FavoriteButton } from "@/components/learn/FavoriteButton";
 import { StatusToggle } from "@/components/learn/StatusToggle";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { Segmented } from "@/components/ui/Segmented";
 import { getAllExpressions, getExpressions } from "@/content";
 import { useToday } from "@/lib/useToday";
@@ -12,10 +13,13 @@ import { useAssignments, useFavorites, useStatusMap } from "@/store/hooks";
 
 type Tab = "learned" | "not_learned" | "favorites";
 
-const EMPTY: Record<Tab, string> = {
-  learned: "Henüz öğrendiğin ifade yok. Bugün'den başla.",
-  not_learned: "Burada 'Henüz' dediğin ve geçmiş günlerde atladığın ifadeler görünür.",
-  favorites: "Kalp simgesine dokunarak favori ekleyebilirsin.",
+const EMPTY: Record<Tab, { title: string; body: string }> = {
+  learned: { title: "Burası henüz boş", body: "Henüz öğrendiğin ifade yok. Bugün'den başla." },
+  not_learned: {
+    title: "Atladığın ifade yok",
+    body: "Burada 'Henüz' dediğin ve geçmiş günlerde atladığın ifadeler görünür.",
+  },
+  favorites: { title: "Favorin yok", body: "Kalp simgesine dokunarak favori ekleyebilirsin." },
 };
 
 export default function VocabPage() {
@@ -51,7 +55,7 @@ export default function VocabPage() {
       <h1 className="font-heading text-h1 font-bold">Kelimelerim</h1>
       <Segmented label="Liste" options={options} value={tab} onChange={setTab} />
       {items.length === 0 ? (
-        <p className="py-6 text-center text-muted">{EMPTY[tab]}</p>
+        <EmptyState illustration="vocab" title={EMPTY[tab].title} body={EMPTY[tab].body} />
       ) : (
         <ul className="flex flex-col gap-3">
           {items.map((e) => (

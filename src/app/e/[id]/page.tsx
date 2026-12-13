@@ -7,6 +7,7 @@ import { ExpressionRow } from "@/components/learn/ExpressionRow";
 import { FavoriteButton } from "@/components/learn/FavoriteButton";
 import { StatusToggle } from "@/components/learn/StatusToggle";
 import { CategoryChip } from "@/components/ui/CategoryChip";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { Chip } from "@/components/ui/Chip";
 import { WarningBadge } from "@/components/ui/WarningBadge";
 import { TONE_LABELS_TR, getExpression, getExpressions } from "@/content";
@@ -26,12 +27,15 @@ export default function ExpressionDetailPage() {
 
   if (!e) {
     return (
-      <div className="flex flex-col items-start gap-4 py-8">
-        <p className="font-heading text-h2 font-semibold">Bu ifade bulunamadı</p>
-        <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-accent-text underline">
-          Ana sayfaya dön
-        </Link>
-      </div>
+      <EmptyState
+        illustration="search"
+        title="Bu ifade bulunamadı"
+        action={
+          <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-accent-text underline">
+            Ana sayfaya dön
+          </Link>
+        }
+      />
     );
   }
 

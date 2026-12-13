@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { getExpressions } from "@/content";
 import { useToday } from "@/lib/useToday";
 import { useAssignments } from "@/store/hooks";
@@ -25,7 +26,11 @@ export default function HistoryPage() {
     <section className="flex flex-col gap-6">
       <h1 className="font-heading text-h1 font-bold">Önceki günler</h1>
       {past.length === 0 ? (
-        <p className="text-muted">Henüz geçmiş gün yok.</p>
+        <EmptyState
+          illustration="history"
+          title="Henüz geçmiş gün yok"
+          body="Önceki günlerin ifadeleri burada listelenir."
+        />
       ) : (
         past.map((a) => (
           <div key={a.date} data-testid={`history-${a.date}`} className="flex flex-col gap-2">
