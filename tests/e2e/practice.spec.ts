@@ -32,6 +32,7 @@ test("free chat streams text, survives reload and counts as practice", async ({ 
     return route.fulfill({
       status: 200,
       contentType: "text/plain; charset=utf-8",
+      headers: { "x-remaining": "37" },
       body: "Hey! What's up?",
     });
   });
@@ -42,6 +43,7 @@ test("free chat streams text, survives reload and counts as practice", async ({ 
   await page.getByTestId("chat-send").click();
   await expect(page.getByTestId("thread")).toContainText("Hey! What's up?");
   expect(sentCode).toBe("abc");
+  await expect(page.getByTestId("remaining")).toHaveText("Bugün kalan: 37");
 
   await page.reload();
   await expect(page.getByTestId("thread")).toContainText("hello");

@@ -119,4 +119,46 @@ describe("handlePractice", () => {
     expect(r.status).toBe(429);
     expect((await r.json()).errorTr).toBe("Bugünkü pratik hakkın doldu, yarın tekrar gel.");
   });
+
+  it("413 for oversized bodies (content-length and actual text)", async () => {
+    const d = deps(model());
+    const big = JSON.stringify({ ...free, pad: "x".repeat(70_000) });
+    const r1 = await handlePractice(
+      new Request("http://x", { method: "POST", headers: { "x-invite-code": "abc", "content-length": String(big.length) }, body: big }),
+      d,
+    );
+    expect(r1.status).toBe(413);
+    expect((await r1.json()).errorTr).toBe("Mesaj çok uzun.");
+    const r2 = await handlePractice(
+      new Request("http://x", { method: "POST", headers: { "x-invite-code": "abc" }, body: big }),
+      d,
+    );
+    expect(r2.status).toBe(413);
+  });
+
+  it("locks out an IP after 20 wrong codes, without checking the code", async () => {
+    const d = deps(model());
+    const bad = () =>
+      new Request("http://x", {
+        method: "POST",
+        headers: { "x-invite-code": "wrong", "x-forwarded-for": "1.2.3.4, 5.6.7.8" },
+        body: JSON.stringify(free),
+      });
+    for (let i = 0; i < 20; i++) expect((await handlePractice(bad(), d)).status).toBe(403);
+    const locked = await handlePractice(bad(), d);
+    expect(locked.status).toBe(429);
+    expect((await locked.json()).errorTr).toBe("Çok fazla hatalı deneme. Yarın tekrar dene.");
+    const good = new Request("http://x", {
+      method: "POST",
+      headers: { "x-invite-code": "abc", "x-forwarded-for": "1.2.3.4" },
+      body: JSON.stringify(free),
+    });
+    expect((await handlePractice(good, d)).status).toBe(429);
+    const other = new Request("http://x", {
+      method: "POST",
+      headers: { "x-invite-code": "abc", "x-forwarded-for": "9.9.9.9" },
+      body: JSON.stringify(free),
+    });
+    expect((await handlePractice(other, d)).status).toBe(200);
+  });
 });

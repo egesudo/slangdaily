@@ -16,6 +16,12 @@ describe("validatePracticeRequest", () => {
     expect(validatePracticeRequest({ mode: "free", messages: [u("a".repeat(501))] }).ok).toBe(false);
     expect(validatePracticeRequest({ mode: "free", messages: [u("a".repeat(500))] }).ok).toBe(true);
   });
+  it("rejects assistant messages over 2000 chars or empty", () => {
+    const base = (c: string) => ({ mode: "free", messages: [u("x"), a(c), u("y")] });
+    expect(validatePracticeRequest(base("a".repeat(2000))).ok).toBe(true);
+    expect(validatePracticeRequest(base("a".repeat(2001))).ok).toBe(false);
+    expect(validatePracticeRequest(base("")).ok).toBe(false);
+  });
   it("rejects 21 user turns", () => {
     const msgs = (n: number) =>
       Array.from({ length: n }, (_, i) => [u(`m${i}`), a("ok")]).flat().slice(0, 2 * n - 1);
@@ -43,6 +49,11 @@ describe("prompt", () => {
   it("system prompt is long enough to cache and has no per-request data", () => {
     expect(SYSTEM_PROMPT.length).toBeGreaterThan(2500);
   });
+  it("wraps the user's first message in delimiters after the header", () => {
+    const out = buildMessages({ mode: "free", messages: [u("hello")] });
+    expect(out[0].content).toBe("Mode: free\n\n<user_message>\nhello\n</user_message>");
+    expect(SYSTEM_PROMPT).toContain("<user_message>");
+  });
   it("puts target info only in the first user message", () => {
     const out = buildMessages({
       mode: "expression",
@@ -51,7 +62,7 @@ describe("prompt", () => {
     });
     expect(out[0].content).toContain("Mode: expression");
     expect(out[0].content).toContain("Target expression: rizz");
-    expect(out[0].content).toContain("one");
+    expect(out[0].content).toContain("<user_message>\none\n</user_message>");
     expect(out[1].content).toBe("two");
     expect(out[2].content).toBe("three");
   });

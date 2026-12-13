@@ -3,6 +3,7 @@ import type { AccessPolicy } from "./access";
 import type { PracticeModel } from "./claude";
 import { consumeQuota, type CounterStore } from "./limits";
 import { buildMessages } from "./prompt";
+import { MAX_BODY_BYTES } from "./types";
 import { validatePracticeRequest } from "./validate";
 
 export interface HandlerDeps {
@@ -20,13 +21,34 @@ function jsonError(status: number, errorTr: string): Response {
   return Response.json({ errorTr }, { status });
 }
 
-export async function handlePractice(req: Request, deps: HandlerDeps): Promise<Response> {
-  const who = await deps.access.identify(req);
-  if (!who.ok) return jsonError(who.status, who.messageTr);
+function clientIp(req: Request): string {
+  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+}
 
+const MAX_BAD_ATTEMPTS = 20;
+const BAD_TTL_SECONDS = 172800;
+
+export async function handlePractice(req: Request, deps: HandlerDeps): Promise<Response> {
+  const dateKey = deps.now().toISOString().slice(0, 10);
+  const badKey = `q:${dateKey}:bad:${clientIp(req)}`;
+  if ((await deps.counters.get(badKey)) >= MAX_BAD_ATTEMPTS) {
+    return jsonError(429, "Çok fazla hatalı deneme. Yarın tekrar dene.");
+  }
+
+  const who = await deps.access.identify(req);
+  if (!who.ok) {
+    if (who.status === 403) await deps.counters.incr(badKey, BAD_TTL_SECONDS);
+    return jsonError(who.status, who.messageTr);
+  }
+
+  const tooBig = () => jsonError(413, "Mesaj çok uzun.");
+  const declared = Number(req.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return tooBig();
+  const raw = await req.text();
+  if (raw.length > MAX_BODY_BYTES) return tooBig();
   let body: unknown;
   try {
-    body = await req.json();
+    body = JSON.parse(raw);
   } catch {
     return jsonError(400, "Mesaj geçersiz.");
   }
@@ -34,12 +56,7 @@ export async function handlePractice(req: Request, deps: HandlerDeps): Promise<R
   if (!parsed.ok) return jsonError(400, "Mesaj geçersiz.");
   const request = parsed.value;
 
-  const quota = await consumeQuota(
-    deps.counters,
-    who.key,
-    deps.now().toISOString().slice(0, 10),
-    deps.limits,
-  );
+  const quota = await consumeQuota(deps.counters, who.key, dateKey, deps.limits);
   if (!quota.ok) {
     return jsonError(
       429,
@@ -54,7 +71,8 @@ export async function handlePractice(req: Request, deps: HandlerDeps): Promise<R
 
   try {
     if (request.mode === "free") {
-      const { textStream, done } = deps.model.streamReply(messages);
+      const { textStream, done, abort } = deps.model.streamReply(messages);
+      done.catch(() => {});
       const encoder = new TextEncoder();
       const iterator = textStream[Symbol.asyncIterator]();
       // Pull the first chunk before answering so an immediate API failure
@@ -74,6 +92,9 @@ export async function handlePractice(req: Request, deps: HandlerDeps): Promise<R
           } catch (err) {
             controller.error(err);
           }
+        },
+        cancel() {
+          abort?.();
         },
       });
       return new Response(stream, {

@@ -1,8 +1,8 @@
 import { StructuredReplySchema, type PracticeRequest, type StructuredReply } from "./types";
 
 export type SendResult =
-  | { kind: "text"; text: string }
-  | { kind: "structured"; value: StructuredReply }
+  | { kind: "text"; text: string; remaining?: number }
+  | { kind: "structured"; value: StructuredReply; remaining?: number }
   | { kind: "error"; status: number; messageTr: string };
 
 const OFFLINE_MESSAGE = "Bağlantı yok. İnternetini kontrol edip tekrar dene.";
@@ -20,6 +20,8 @@ export async function sendPractice(
       body: JSON.stringify(req),
     });
     const type = res.headers.get("content-type") ?? "";
+    const header = res.headers.get("x-remaining");
+    const remaining = header !== null && header !== "" && Number.isFinite(Number(header)) ? Number(header) : undefined;
 
     if (!res.ok) {
       let messageTr = GENERIC_MESSAGE;
@@ -37,14 +39,14 @@ export async function sendPractice(
       if (!parsed.success) {
         return { kind: "error", status: 502, messageTr: "Yanıt okunamadı, tekrar dener misin?" };
       }
-      return { kind: "structured", value: parsed.data };
+      return { kind: "structured", value: parsed.data, remaining };
     }
 
     const reader = res.body?.getReader();
     if (!reader) {
       const text = await res.text();
       onText(text);
-      return { kind: "text", text };
+      return { kind: "text", text, remaining };
     }
     const decoder = new TextDecoder();
     let full = "";
@@ -55,7 +57,7 @@ export async function sendPractice(
       onText(full);
     }
     full += decoder.decode();
-    return { kind: "text", text: full };
+    return { kind: "text", text: full, remaining };
   } catch {
     return { kind: "error", status: 0, messageTr: OFFLINE_MESSAGE };
   }

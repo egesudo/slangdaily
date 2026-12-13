@@ -2,6 +2,7 @@ import type { Redis } from "@upstash/redis";
 
 export interface CounterStore {
   incr(key: string, ttlSeconds: number): Promise<number>;
+  get(key: string): Promise<number>;
 }
 
 const TTL_SECONDS = 172800; // 48h
@@ -14,15 +15,21 @@ export function createMemoryCounterStore(): CounterStore {
       counts.set(key, n);
       return n;
     },
+    async get(key) {
+      return counts.get(key) ?? 0;
+    },
   };
 }
 
 export function createUpstashCounterStore(redis: Redis): CounterStore {
   return {
     async incr(key, ttlSeconds) {
-      const n = await redis.incr(key);
-      if (n === 1) await redis.expire(key, ttlSeconds);
+      // One round trip, atomic: a crash cannot leave a counter without expiry.
+      const [n] = await redis.multi().incr(key).expire(key, ttlSeconds).exec<[number, number]>();
       return n;
+    },
+    async get(key) {
+      return Number((await redis.get<number>(key)) ?? 0);
     },
   };
 }

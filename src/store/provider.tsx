@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { requestPersistentStorage } from "@/lib/persist";
 import { DexieUserStore, type UserStore } from "./user-store";
 
 const StoreContext = createContext<UserStore | null>(null);
@@ -14,6 +15,14 @@ export function StoreProvider({
 }) {
   // Lazy init keeps IndexedDB untouched during server rendering of the shell.
   const [value] = useState<UserStore>(() => store ?? new DexieUserStore());
+  // Ask once, on first launch, so the browser does not evict the user's data.
+  useEffect(() => {
+    void (async () => {
+      if (await value.getSetting<boolean>("persistAsked")) return;
+      await requestPersistentStorage();
+      await value.setSetting("persistAsked", true);
+    })();
+  }, [value]);
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 

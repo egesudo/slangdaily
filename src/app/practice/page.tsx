@@ -56,6 +56,7 @@ function Practice() {
   const [error, setError] = useState<string | null>(null);
   const [limitMsg, setLimitMsg] = useState<string | null>(null);
   const [online, setOnline] = useState(true);
+  const [remaining, setRemaining] = useState<number | null>(null);
   const initialised = useRef(false);
 
   useEffect(() => {
@@ -155,7 +156,12 @@ function Practice() {
       return;
     }
 
+    if (res.remaining !== undefined) setRemaining(res.remaining);
     const reply = res.kind === "text" ? res.text : res.value.reply;
+    if (!reply.trim()) {
+      setError("Yanıt alınamadı, tekrar dener misin?");
+      return;
+    }
     const fb = res.kind === "structured" ? res.value.feedback : null;
     const next: Chat = {
       ...c,
@@ -309,6 +315,11 @@ function Practice() {
             >
               {!online && !limitMsg && <WifiOff size={16} aria-hidden="true" />}
               {blockedMsg}
+            </p>
+          )}
+          {remaining !== null && (
+            <p data-testid="remaining" className="text-right text-small text-muted">
+              Bugün kalan: {remaining}
             </p>
           )}
           <MessageInput

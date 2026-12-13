@@ -35,17 +35,26 @@ export function ChatThread({
   onRetry: () => void;
 }) {
   return (
-    <div aria-live="polite" data-testid="thread" className="flex flex-col gap-3">
+    <div data-testid="thread" className="flex flex-col gap-3">
       {messages.map((m, i) => (
-        <div key={i} className="flex flex-col gap-2">
+        <div
+          key={i}
+          className="flex flex-col gap-2"
+          aria-live={i === messages.length - 1 && m.role === "assistant" ? "polite" : undefined}
+        >
           <Bubble role={m.role}>{m.content}</Bubble>
           {feedback[i] && <FeedbackCard feedback={feedback[i]!} expressionId={expressionId} />}
         </div>
       ))}
-      {pending && streaming && <Bubble role="assistant">{streaming}</Bubble>}
+      {pending && streaming && (
+        <div aria-live="polite" className="flex flex-col">
+          <Bubble role="assistant">{streaming}</Bubble>
+        </div>
+      )}
       {pending && !streaming && (
         <div
           data-testid="typing"
+          role="status"
           className="self-start rounded-card border border-border bg-surface px-3 py-2 text-muted animate-pulse"
         >
           <span className="sr-only">Yazıyor…</span>

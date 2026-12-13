@@ -44,4 +44,4 @@ In production the practice route answers 503 ("Pratik şu an kullanılamıyor.")
 
 ## Adding invite codes
 
-Append codes to `INVITE_CODES` (comma-separated, e.g. `friend-anna,friend-mert`) in Vercel and redeploy. Each code gets its own daily quota; remove a code from the list to revoke it. Users enter their code on the Practice screen or in Settings.
+Append codes to `INVITE_CODES` (comma-separated) in Vercel and redeploy. Use long random codes, one per person, for example from `openssl rand -hex 8`; short or word-like codes can be guessed (the server blocks an IP after 20 wrong attempts per day, but a strong code is the real protection). Each code gets its own daily quota; remove a code from the list to revoke it. Users enter their code on the Practice screen or in Settings.

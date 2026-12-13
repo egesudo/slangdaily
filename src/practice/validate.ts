@@ -1,6 +1,7 @@
 import { getExpression } from "@/content";
 import {
   ChatMessageSchema,
+  MAX_ASSISTANT_CHARS,
   MAX_MESSAGE_CHARS,
   MAX_USER_TURNS,
   PracticeModeSchema,
@@ -42,7 +43,9 @@ export function validatePracticeRequest(body: unknown): Result {
       }
       trimmed.push({ role: "user", content });
     } else {
-      if (m.content.length === 0) return { ok: false, error: "empty assistant message" };
+      if (m.content.length === 0 || m.content.length > MAX_ASSISTANT_CHARS) {
+        return { ok: false, error: "assistant message length" };
+      }
       trimmed.push(m);
     }
   }

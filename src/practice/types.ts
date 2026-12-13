@@ -32,3 +32,5 @@ export interface PracticeRequest {
 
 export const MAX_MESSAGE_CHARS = 500;
 export const MAX_USER_TURNS = 20;
+export const MAX_ASSISTANT_CHARS = 2000;
+export const MAX_BODY_BYTES = 64 * 1024;
