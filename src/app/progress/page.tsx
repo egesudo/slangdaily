@@ -1,3 +1,43 @@
-export default function Page() {
-  return <h1 className="font-heading text-h1 font-bold">İlerleme</h1>;
+"use client";
+
+import { StatTile } from "@/components/progress/StatTile";
+import { WeekBars } from "@/components/progress/WeekBars";
+import { getAllExpressions } from "@/content";
+import { computeStats } from "@/lib/stats";
+import { useToday } from "@/lib/useToday";
+import { useAssignments, useEvents, useStatusMap } from "@/store/hooks";
+
+export default function ProgressPage() {
+  const today = useToday();
+  const statusMap = useStatusMap();
+  const assignments = useAssignments();
+  const events = useEvents();
+  if (!statusMap || !assignments || !events) return <div aria-busy="true" />;
+
+  const stats = computeStats({
+    contentIds: new Set(getAllExpressions().map((e) => e.id)),
+    statusMap,
+    assignments,
+    events,
+    today,
+  });
+
+  return (
+    <section className="flex flex-col gap-6">
+      <h1 className="font-heading text-h1 font-bold">İlerleme</h1>
+      <div className="grid grid-cols-2 gap-3">
+        <StatTile label="Öğrenilen" value={stats.learnedTotal} testId="stat-learned" />
+        <StatTile label="Öğrenilmeyen" value={stats.notLearnedTotal} testId="stat-not-learned" />
+        <StatTile label="Seri (gün)" value={stats.streak} testId="stat-streak" />
+        <StatTile label="Pratik mesajı" value={stats.practiceMessages} testId="stat-practice" />
+      </div>
+      <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
+        <h2 className="font-heading text-h2 font-semibold">Son 7 gün</h2>
+        <WeekBars week={stats.week} />
+        <p className="text-small text-muted">
+          Bu hafta {stats.thisWeekLearned} · geçen hafta {stats.lastWeekLearned}
+        </p>
+      </div>
+    </section>
+  );
 }
