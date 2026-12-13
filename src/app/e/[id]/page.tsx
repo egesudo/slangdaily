@@ -28,7 +28,7 @@ export default function ExpressionDetailPage() {
     return (
       <div className="flex flex-col items-start gap-4 py-8">
         <p className="font-heading text-h2 font-semibold">Bu ifade bulunamadı</p>
-        <Link href="/" className="font-semibold text-accent-text underline">
+        <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-accent-text underline">
           Ana sayfaya dön
         </Link>
       </div>

@@ -6,7 +6,7 @@ export function Header() {
     <header className="flex items-center justify-between py-3">
       <Link
         href="/"
-        className="font-heading text-h2 font-bold tracking-tight text-ink"
+        className="flex min-h-11 items-center font-heading text-h2 font-bold tracking-tight text-ink"
       >
         SlangDaily
       </Link>

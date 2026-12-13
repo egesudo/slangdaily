@@ -45,3 +45,11 @@ test("settings link and tab bar touch targets are at least 44px", async ({ page 
   const tab = await page.getByTestId("tab-today").boundingBox();
   expect(tab!.height).toBeGreaterThanOrEqual(44);
 });
+
+test("logo link and history back link are at least 44px tall", async ({ page }) => {
+  await page.goto("/today/history");
+  const logo = await page.getByRole("link", { name: "SlangDaily" }).boundingBox();
+  expect(logo!.height).toBeGreaterThanOrEqual(44);
+  const back = await page.getByRole("link", { name: "Bugün'e dön" }).boundingBox();
+  expect(back!.height).toBeGreaterThanOrEqual(44);
+});

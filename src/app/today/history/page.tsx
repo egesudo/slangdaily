@@ -38,7 +38,7 @@ export default function HistoryPage() {
           </div>
         ))
       )}
-      <Link href="/" className="font-semibold text-accent-text underline">
+      <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-accent-text underline">
         Bugün&apos;e dön
       </Link>
     </section>
