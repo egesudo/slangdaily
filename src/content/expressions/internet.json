@@ -1,0 +1,192 @@
+[
+  {
+    "id": "ratio",
+    "term": "ratio",
+    "meaningTr": "Bir gönderiye gelen yanıtların ya da beğenilerin orijinal gönderiden fazla olması; bu, gönderinin tepki gördüğü anlamına gelir.",
+    "explanationEn": "On social platforms, when replies to a post outnumber its likes or reposts, the post is said to be 'ratioed', which signals disapproval.",
+    "category": "internet",
+    "register": "platform-specific",
+    "status": "current",
+    "difficulty": 2,
+    "tones": [
+      "playful",
+      "critical"
+    ],
+    "usageContext": "People reply with just \"ratio\" to a post they dislike, hoping their reply gets more likes than the post. Also used as a verb: \"He got ratioed.\" It belongs to X (Twitter) culture and is used mostly as a joke.",
+    "avoidWhen": "In real conversation or professional channels; do not use it to harass people.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Did you see his post about pineapple pizza?"
+          },
+          {
+            "speaker": "B",
+            "text": "Yeah, he got totally ratioed. Everyone's replying to it."
+          },
+          {
+            "speaker": "A",
+            "text": "Honestly, he deserved it."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "touch-grass",
+      "cringe"
+    ],
+    "keywords": [
+      "ratio",
+      "ratioed",
+      "twitter",
+      "x",
+      "beğeni",
+      "yanıt"
+    ]
+  },
+  {
+    "id": "touch-grass",
+    "term": "touch grass",
+    "meaningTr": "'Biraz dışarı çık, ekrandan uzaklaş'. Çok fazla internette vakit geçirdiği için gerçeklikten kopmuş birine söylenir.",
+    "explanationEn": "A teasing way to tell someone who is too online to go outside and reconnect with real life.",
+    "category": "internet",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "sarcastic",
+      "humorous"
+    ],
+    "usageContext": "Often said to someone who is arguing intensely online or taking something too seriously: \"Go touch grass.\" It can be a friendly joke or a sharp put-down depending on tone. Used about yourself it is a funny admission: \"I need to touch grass.\"",
+    "avoidWhen": "When someone is dealing with real problems; the joke can feel dismissive.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "I've been playing this game for twelve hours straight."
+          },
+          {
+            "speaker": "B",
+            "text": "Dude, go touch grass."
+          },
+          {
+            "speaker": "A",
+            "text": "Ha, you're right. I'll go for a walk."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "ratio",
+      "cringe"
+    ],
+    "keywords": [
+      "touch grass",
+      "touch-grass",
+      "dışarı çık",
+      "internet bağımlılığı"
+    ]
+  },
+  {
+    "id": "fomo",
+    "term": "FOMO",
+    "meaningTr": "Bir şeyi kaçırma korkusu. Başkalarının eğlendiğini ya da bir fırsatı yakaladığını görünce hissedilen huzursuzluk.",
+    "explanationEn": "Short for 'fear of missing out': anxiety that others are having fun or an opportunity without you.",
+    "category": "internet",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual"
+    ],
+    "usageContext": "Pronounced 'foh-moh'. Used as a noun: \"I have so much FOMO.\" Also: \"FOMO made me buy a ticket.\" It is widely understood, including in marketing and news.",
+    "avoidWhen": "It is not offensive; just avoid spelling it out in very formal writing without explaining it.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Are you really going to the concert tonight? You said you were tired."
+          },
+          {
+            "speaker": "B",
+            "text": "I am. Everyone is posting about it, and I have major FOMO."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "iykyk",
+      "catch-up"
+    ],
+    "keywords": [
+      "fomo",
+      "fear of missing out",
+      "kaçırma korkusu"
+    ],
+    "sources": [
+      "Oxford Dictionaries: FOMO (added 2013)"
+    ]
+  },
+  {
+    "id": "iykyk",
+    "term": "IYKYK",
+    "meaningTr": "'Bilen bilir.' Sadece belirli bir grubun anlayacağı bir şakaya ya da göndermeye işaret eder.",
+    "explanationEn": "Short for 'if you know, you know': a hint at an inside joke or reference that only some people will understand.",
+    "category": "internet",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 2,
+    "tones": [
+      "playful",
+      "casual"
+    ],
+    "usageContext": "Used in captions and messages: \"That one time at the lake... iykyk.\" It can also be a mild brag about niche knowledge. Read as letters (I-Y-K-Y-K) or the whole phrase.",
+    "avoidWhen": "When you need to be clear; if you want to explain something to someone outside the group, just say it.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Why are you laughing at the photo of the garden gnome?"
+          },
+          {
+            "speaker": "B",
+            "text": "It's an inside joke from last summer. iykyk."
+          },
+          {
+            "speaker": "A",
+            "text": "Okay, now I really want to know."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "fomo",
+      "its-giving"
+    ],
+    "keywords": [
+      "iykyk",
+      "if you know you know",
+      "bilen bilir",
+      "gönderme"
+    ]
+  }
+]

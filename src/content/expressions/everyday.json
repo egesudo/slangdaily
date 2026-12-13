@@ -1,0 +1,199 @@
+[
+  {
+    "id": "lowkey",
+    "term": "lowkey",
+    "meaningTr": "Biraz, içten içe, pek belli etmeden. Bir şeyi mütevazı ya da gizli biçimde hissettiğini söylemek için kullanılır.",
+    "explanationEn": "Used before a feeling or opinion to say it is real but modest, private, or not something you shout about.",
+    "category": "everyday",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual"
+    ],
+    "usageContext": "Put it right before a verb or adjective: \"I lowkey love this song.\" It softens a feeling and often admits something a little embarrassing or unexpected. It can also mean 'quiet, understated' as an adjective: \"a lowkey party\".",
+    "avoidWhen": "In formal writing, job interviews or when you want to sound fully committed to a strong feeling.",
+    "warnings": [
+      "informal"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Are you coming to the party tonight?"
+          },
+          {
+            "speaker": "B",
+            "text": "I lowkey don't want to go, I just want to stay home and watch a movie."
+          }
+        ],
+        "noteTr": "Lowkey, 'aslında biraz' demek: isteksizliği de olsa küçük bir itirafı yumuşatır."
+      }
+    ],
+    "relatedIds": [
+      "highkey",
+      "no-cap"
+    ],
+    "keywords": [
+      "lowkey",
+      "biraz",
+      "içten içe",
+      "itiraf",
+      "low-key"
+    ],
+    "sources": [
+      "Merriam-Webster: low-key (adj.)"
+    ]
+  },
+  {
+    "id": "highkey",
+    "term": "highkey",
+    "meaningTr": "Açıkça, gerçekten, çok. Lowkey'in tersi: hislerini saklamadan, abartılı biçimde söylemek.",
+    "explanationEn": "The opposite of lowkey: used to say you feel something strongly and openly.",
+    "category": "everyday",
+    "register": "everyday",
+    "status": "declining",
+    "difficulty": 1,
+    "tones": [
+      "enthusiastic",
+      "casual"
+    ],
+    "usageContext": "Placed before a verb or adjective to intensify it: \"I highkey need a vacation.\" It was very popular in the late 2010s and still understood, but now sounds a little like a throwback.",
+    "avoidWhen": "In serious or formal situations; with people who may not know it, it can sound like you are trying too hard.",
+    "warnings": [
+      "informal"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Did you see her new haircut?"
+          },
+          {
+            "speaker": "B",
+            "text": "Yes! It looks amazing. I highkey want the same one."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "lowkey",
+      "no-cap"
+    ],
+    "keywords": [
+      "highkey",
+      "çok",
+      "gerçekten",
+      "abartı",
+      "high-key"
+    ]
+  },
+  {
+    "id": "no-cap",
+    "term": "no cap",
+    "meaningTr": "Yalan yok, gerçekten, şaka değil. 'Cap' yalan demektir; 'no cap' söylediğin şeyin doğru olduğunu vurgular.",
+    "explanationEn": "'Cap' means a lie or exaggeration, so 'no cap' means 'no lie, I'm being honest'.",
+    "category": "everyday",
+    "register": "everyday",
+    "status": "declining",
+    "difficulty": 1,
+    "tones": [
+      "casual",
+      "enthusiastic"
+    ],
+    "usageContext": "Said at the end of a statement to stress that you mean it: \"That was the best burger I've ever had, no cap.\" The opposite is \"cap\" or \"that's cap\" (you're lying). It spread through hip-hop and social media around 2018-2021 and is fading, though still understood.",
+    "avoidWhen": "Formal settings. Also avoid overusing it; it can sound dated to younger speakers.",
+    "warnings": [
+      "informal"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Is that restaurant really worth the wait?"
+          },
+          {
+            "speaker": "B",
+            "text": "No cap, it's the best pasta in the city."
+          },
+          {
+            "speaker": "A",
+            "text": "Okay, you've convinced me."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "lowkey",
+      "highkey"
+    ],
+    "keywords": [
+      "no cap",
+      "nocap",
+      "cap",
+      "yalan",
+      "gerçekten",
+      "ciddiyim"
+    ]
+  },
+  {
+    "id": "bet",
+    "term": "bet",
+    "meaningTr": "Tamam, olur, anlaştık. Bir plana ya da öneriye 'Peki, ayarlıyız' diye karşılık vermenin kısa yolu.",
+    "explanationEn": "A short reply meaning 'okay', 'deal', or 'sounds good'.",
+    "category": "everyday",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual",
+      "enthusiastic"
+    ],
+    "usageContext": "Used as a one-word answer to a plan or an offer: \"Let's meet at eight.\" \"Bet.\" With a rising, challenging tone it can also mean 'I accept that challenge' or 'I'll prove it'. It comes from African American English and is now common among young people in the US.",
+    "avoidWhen": "In formal or professional messages. With people who don't know it, a plain 'okay' is safer.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "I'll pick you up at eight. Is that okay?"
+          },
+          {
+            "speaker": "B",
+            "text": "Bet. See you then."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "im-down",
+      "fair-enough"
+    ],
+    "keywords": [
+      "bet",
+      "tamam",
+      "anlaştık",
+      "olur",
+      "okay"
+    ]
+  }
+]

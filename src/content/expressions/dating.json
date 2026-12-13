@@ -1,0 +1,197 @@
+[
+  {
+    "id": "situationship",
+    "term": "situationship",
+    "meaningTr": "Resmi olarak sevgili olmayan ama arkadaşlıktan fazlası olan belirsiz ilişki.",
+    "explanationEn": "A romantic or sexual relationship that is not clearly defined, and not an official couple.",
+    "category": "dating",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 2,
+    "tones": [
+      "casual",
+      "ironic"
+    ],
+    "usageContext": "Used to describe an unclear relationship: \"We're not dating, it's a situationship.\" Often carries a hint of frustration because the other person won't commit. Often joked about among friends.",
+    "avoidWhen": "When talking to the person themselves and you want a clear answer about the relationship; it's better to be direct.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "So are you and Mark a couple now?"
+          },
+          {
+            "speaker": "B",
+            "text": "I don't know. We text every day, but he won't call it anything. It's a situationship."
+          },
+          {
+            "speaker": "A",
+            "text": "That sounds exhausting."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "ghosting",
+      "delulu"
+    ],
+    "keywords": [
+      "situationship",
+      "belirsiz ilişki",
+      "flört",
+      "sevgili değil"
+    ]
+  },
+  {
+    "id": "ghosting",
+    "term": "ghosting",
+    "meaningTr": "Birini hiçbir açıklama yapmadan görmeyi ve mesajlarına cevap vermeyi bırakmak; sessizce ortadan kaybolmak.",
+    "explanationEn": "Ending contact with someone suddenly and without explanation, often after dating.",
+    "category": "dating",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "critical"
+    ],
+    "usageContext": "Used as a verb or noun: \"He ghosted me after two dates.\" \"I got ghosted.\" It is also used in work and friendships (a candidate who ghosts a recruiter). Most people see it as rude.",
+    "avoidWhen": "Do not use it as a neutral word when you mean a normal pause in contact; it implies blame.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Did he ever reply to your message?"
+          },
+          {
+            "speaker": "B",
+            "text": "No. He's ghosting me, I think. Three days and nothing."
+          },
+          {
+            "speaker": "A",
+            "text": "That's so rude. Just stop texting first."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "situationship",
+      "the-ick"
+    ],
+    "keywords": [
+      "ghosting",
+      "ghosted",
+      "ghost",
+      "görmezden gelmek",
+      "ortadan kaybolmak"
+    ],
+    "sources": [
+      "Merriam-Webster: ghost (verb)"
+    ]
+  },
+  {
+    "id": "the-ick",
+    "term": "the ick",
+    "meaningTr": "Bir kişiye karşı aniden ve çoğu zaman nedensizce hissedilen soğuma ya da tiksinti hissi.",
+    "explanationEn": "A sudden feeling of disgust or turn-off toward someone you were attracted to, often triggered by a small thing.",
+    "category": "dating",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 2,
+    "tones": [
+      "casual",
+      "humorous"
+    ],
+    "usageContext": "Used with 'get' or 'give': \"I got the ick when he chewed with his mouth open.\" \"That gave me the ick.\" The trigger can be silly; people share their 'icks' as jokes.",
+    "avoidWhen": "When you really need to explain a serious reason for ending a relationship; it is vague on purpose.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Why did you stop seeing Jake?"
+          },
+          {
+            "speaker": "B",
+            "text": "He was so nice, but then he wore socks with sandals and I got the ick."
+          },
+          {
+            "speaker": "A",
+            "text": "That's harsh, but I get it."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "ghosting",
+      "rizz"
+    ],
+    "keywords": [
+      "the ick",
+      "ick",
+      "tiksinti",
+      "soğuma",
+      "flört"
+    ]
+  },
+  {
+    "id": "rizz",
+    "term": "rizz",
+    "meaningTr": "Karizma; özellikle flört ederken karşındakini etkileme yeteneği.",
+    "explanationEn": "Charm or skill at attracting a romantic partner; short for 'charisma'.",
+    "category": "dating",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "playful",
+      "humorous"
+    ],
+    "usageContext": "Used as a noun, often with 'have' or 'no': \"He has crazy rizz.\" \"W rizz\" is good, \"no rizz\" is bad. The verb is 'to rizz up' (to charm someone). It was Oxford's Word of the Year in 2023.",
+    "avoidWhen": "Formal contexts; use sparingly because it may be overused.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "How did you get her number so fast?"
+          },
+          {
+            "speaker": "B",
+            "text": "I don't know, I just have rizz."
+          },
+          {
+            "speaker": "A",
+            "text": "Sure you do."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "the-ick",
+      "situationship"
+    ],
+    "keywords": [
+      "rizz",
+      "karizma",
+      "flört",
+      "charisma"
+    ],
+    "sources": [
+      "Oxford Word of the Year 2023: rizz"
+    ]
+  }
+]

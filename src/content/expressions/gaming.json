@@ -1,0 +1,191 @@
+[
+  {
+    "id": "gg",
+    "term": "GG",
+    "meaningTr": "'İyi oyundu' (good game). Maçın sonunda rakibe ya da takım arkadaşlarına söylenir; bazen 'bitti' anlamına da gelir.",
+    "explanationEn": "Short for 'good game': said at the end of a match, often to show good sportsmanship.",
+    "category": "gaming",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual",
+      "supportive"
+    ],
+    "usageContext": "Typed in chat at the end of a game: \"gg\" or \"gg wp\" (well played). It can also be sarcastic when your team is clearly losing, meaning 'it's over'. Outside of games, people say it jokingly when something fails.",
+    "avoidWhen": "Sarcastic 'gg' right after a loss can look rude; match the tone to the situation.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "That was a close match."
+          },
+          {
+            "speaker": "B",
+            "text": "Yeah, gg. You played really well."
+          },
+          {
+            "speaker": "A",
+            "text": "Thanks, gg. Rematch?"
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "noob",
+      "carry"
+    ],
+    "keywords": [
+      "gg",
+      "good game",
+      "oyun sonu",
+      "gg wp"
+    ]
+  },
+  {
+    "id": "nerf",
+    "term": "nerf",
+    "meaningTr": "Bir karakteri, silahı ya da özelliği oyunda zayıflatmak. Tersi 'buff'.",
+    "explanationEn": "To make something weaker in a game; the opposite is 'buff'.",
+    "category": "gaming",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 2,
+    "tones": [
+      "casual"
+    ],
+    "usageContext": "Used by gamers as a verb: \"They nerfed my favourite character.\" It can also describe weakening anything: \"They nerfed the discount.\" The word comes from the Nerf toy brand, whose foam toys are soft.",
+    "avoidWhen": "Outside of games or tech talk it may confuse people.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Why did you stop using that weapon?"
+          },
+          {
+            "speaker": "B",
+            "text": "They nerfed it in the last update. It's useless now."
+          },
+          {
+            "speaker": "A",
+            "text": "That's a shame. It was fun."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "noob",
+      "gg"
+    ],
+    "keywords": [
+      "nerf",
+      "buff",
+      "zayıflatmak",
+      "oyun güncellemesi"
+    ]
+  },
+  {
+    "id": "noob",
+    "term": "noob",
+    "meaningTr": "Acemi oyuncu; bir işte yeni olan ya da kötü olan kişi. Hafif aşağılayıcı olabilir.",
+    "explanationEn": "A beginner, or someone who is bad at something; short for 'newbie'.",
+    "category": "gaming",
+    "register": "internet",
+    "status": "declining",
+    "difficulty": 1,
+    "tones": [
+      "critical",
+      "playful"
+    ],
+    "usageContext": "Used about a player or any beginner: \"Sorry, I'm a noob at this game.\" Friends use it as a joke; strangers can use it as an insult. It was very common in online games and is now seen as slightly old-fashioned.",
+    "avoidWhen": "Do not use it on strangers, as it is often meant as an insult.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Can you help me? I keep dying on the first level."
+          },
+          {
+            "speaker": "B",
+            "text": "Don't worry, everyone's a noob at the start."
+          },
+          {
+            "speaker": "A",
+            "text": "Thanks. I'll keep practising."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "gg",
+      "carry"
+    ],
+    "keywords": [
+      "noob",
+      "newbie",
+      "acemi",
+      "yeni başlayan"
+    ]
+  },
+  {
+    "id": "carry",
+    "term": "carry",
+    "meaningTr": "Takımın çoğu işini sen yaparak onu zafere taşımak; başkalarının eksiğini kapatmak.",
+    "explanationEn": "To lead a team to success by playing much better than the others.",
+    "category": "gaming",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual",
+      "supportive"
+    ],
+    "usageContext": "Used as a verb or noun: \"You carried us!\" \"He's the carry in our team.\" Outside gaming it means to do most of the work in a group: \"I carried the project.\"",
+    "avoidWhen": "Be careful: saying someone 'needs to be carried' is an insult.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "We won! You played incredibly."
+          },
+          {
+            "speaker": "B",
+            "text": "Thanks, but I only had to carry for one round. You did the rest."
+          },
+          {
+            "speaker": "A",
+            "text": "I just got lucky."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "gg",
+      "noob"
+    ],
+    "keywords": [
+      "carry",
+      "taşımak",
+      "takım",
+      "hardcarry"
+    ]
+  }
+]

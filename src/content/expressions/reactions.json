@@ -1,0 +1,197 @@
+[
+  {
+    "id": "im-dead",
+    "term": "I'm dead",
+    "meaningTr": "'Öldüm' (gülmekten). Bir şey o kadar komik ki gülmekten dayanamadığını söyleme yolu.",
+    "explanationEn": "A jokey way to say something is so funny that you are overcome with laughter.",
+    "category": "reactions",
+    "register": "internet",
+    "status": "declining",
+    "difficulty": 1,
+    "tones": [
+      "humorous",
+      "enthusiastic"
+    ],
+    "usageContext": "Said or typed after something very funny: \"I'm dead!\" or \"I'm dead, that's so funny.\" Variations: \"I'm deceased\", \"I can't.\" It was most common in the mid to late 2010s and is still understood.",
+    "avoidWhen": "Never use it when someone is truly talking about death or illness.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Wait, he actually wore that to the wedding?"
+          },
+          {
+            "speaker": "B",
+            "text": "Yes! And he danced in it. I'm dead."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "i-cant-even",
+      "cringe"
+    ],
+    "keywords": [
+      "im dead",
+      "i'm dead",
+      "gülmekten ölmek",
+      "komik"
+    ]
+  },
+  {
+    "id": "i-cant-even",
+    "term": "I can't even",
+    "meaningTr": "'Dayanamıyorum, söyleyecek söz bulamıyorum.' Bir şey karşısında şaşkınlığını ya da bunaldığını gösterir.",
+    "explanationEn": "An expression that you are too overwhelmed (by emotion, annoyance, or amusement) to react properly.",
+    "category": "reactions",
+    "register": "internet",
+    "status": "dated",
+    "difficulty": 1,
+    "tones": [
+      "humorous",
+      "sarcastic"
+    ],
+    "usageContext": "Said on its own or before a short comment: \"I can't even right now.\" It peaked in the early to mid 2010s and now sounds dated or ironic.",
+    "avoidWhen": "Formal contexts, and when you want to sound current; it may feel like an old meme.",
+    "warnings": [
+      "informal",
+      "outdated"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Did you see the final episode?"
+          },
+          {
+            "speaker": "B",
+            "text": "Don't talk to me. I can't even."
+          },
+          {
+            "speaker": "A",
+            "text": "Same. I cried for an hour."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "im-dead",
+      "cringe"
+    ],
+    "keywords": [
+      "i can't even",
+      "i cant even",
+      "dayanamıyorum",
+      "şaşkın"
+    ]
+  },
+  {
+    "id": "cringe",
+    "term": "cringe",
+    "meaningTr": "Utanç verici, insanı ürperten; başkasının yaptığı beceriksiz ya da yapmacık bir şeye duyulan rahatsızlık.",
+    "explanationEn": "Something that makes you feel secondhand embarrassment; can also describe the feeling.",
+    "category": "reactions",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "critical",
+      "humorous"
+    ],
+    "usageContext": "Used as an adjective, noun or verb: \"That video is so cringe.\" \"I cringe when I think of it.\" People also use it for their own past behaviour. It is common on all platforms.",
+    "avoidWhen": "When it is directed at a person's body or identity; calling someone's real passion 'cringe' can hurt.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Look at my old school photo."
+          },
+          {
+            "speaker": "B",
+            "text": "Oh no, that haircut is so cringe."
+          },
+          {
+            "speaker": "A",
+            "text": "I know. I want to delete all evidence."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "mid",
+      "im-dead"
+    ],
+    "keywords": [
+      "cringe",
+      "utanç",
+      "rahatsız edici",
+      "yapmacık"
+    ]
+  },
+  {
+    "id": "mid",
+    "term": "mid",
+    "meaningTr": "Vasat, sıradan; ne iyi ne kötü, beklentiyi karşılamayan.",
+    "explanationEn": "Average or disappointing; neither good nor bad, but not as good as people say.",
+    "category": "reactions",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "dismissive",
+      "critical"
+    ],
+    "usageContext": "Used about food, films, products or people: \"That movie was mid.\" It is usually a mild put-down. Said about something hyped, it means 'overrated'.",
+    "avoidWhen": "Avoid saying it about a person's work if they care about it; it can sound very dismissive.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Was the new burger place worth it?"
+          },
+          {
+            "speaker": "B",
+            "text": "Honestly, it was mid. Nothing special."
+          },
+          {
+            "speaker": "A",
+            "text": "Good to know. I'll skip it."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "cringe",
+      "fair-enough"
+    ],
+    "keywords": [
+      "mid",
+      "vasat",
+      "sıradan",
+      "abartılmış",
+      "overrated"
+    ]
+  }
+]

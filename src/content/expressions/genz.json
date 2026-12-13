@@ -1,0 +1,207 @@
+[
+  {
+    "id": "slay",
+    "term": "slay",
+    "meaningTr": "Harika iş çıkarmak, çok iyi görünmek ya da bir şeyi mükemmel yapmak. Genelde bir iltifat olarak söylenir.",
+    "explanationEn": "To do something extremely well or look fantastic; used to praise someone.",
+    "category": "genz",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "enthusiastic",
+      "playful"
+    ],
+    "usageContext": "Used as a verb or on its own: \"You slayed that presentation.\" \"Slay!\" in reply to someone's outfit or success. It grew out of Black and LGBTQ+ ballroom culture and became mainstream through social media. It is also used jokingly and sometimes so often that people tease it.",
+    "avoidWhen": "Formal contexts, or to someone who may take 'slay' literally as 'kill'. Do not use it about serious topics.",
+    "warnings": [
+      "informal"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "How was your presentation?"
+          },
+          {
+            "speaker": "B",
+            "text": "I think it went really well."
+          },
+          {
+            "speaker": "A",
+            "text": "Of course it did. You slayed!"
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "its-giving",
+      "main-character-energy"
+    ],
+    "keywords": [
+      "slay",
+      "slayed",
+      "harika",
+      "iltifat",
+      "mükemmel"
+    ]
+  },
+  {
+    "id": "its-giving",
+    "term": "it's giving",
+    "meaningTr": "'... havası veriyor', '... gibi duruyor'. Bir şeyin bir duyguyu, havayı ya da tarzı yansıttığını söylemek için kullanılır.",
+    "explanationEn": "Used to say that something gives off a certain vibe or looks like a certain thing.",
+    "category": "genz",
+    "register": "internet",
+    "status": "declining",
+    "difficulty": 2,
+    "tones": [
+      "ironic",
+      "humorous"
+    ],
+    "usageContext": "Followed by a noun or a description: \"It's giving 90s sitcom.\" \"It's giving main character.\" It can be a compliment or a joke depending on tone. It peaked around 2021-2022 and is now slightly past its peak.",
+    "avoidWhen": "Formal writing, and with older speakers, who may not follow the grammar (the sentence is incomplete on purpose).",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Do you like the new decorations in the cafe?"
+          },
+          {
+            "speaker": "B",
+            "text": "Yes! With all the plants and neon lights, it's giving cozy sci-fi movie."
+          },
+          {
+            "speaker": "A",
+            "text": "Ha, that's exactly it."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "slay",
+      "main-character-energy"
+    ],
+    "keywords": [
+      "its giving",
+      "it's giving",
+      "havası",
+      "vibe",
+      "tarz"
+    ]
+  },
+  {
+    "id": "main-character-energy",
+    "term": "main character energy",
+    "meaningTr": "Hayatının başrol oyuncusuymuş gibi kendinden emin ve dikkat çekici davranma hali.",
+    "explanationEn": "Behaving or feeling as if you are the star of your own story: confident, bold, and unafraid to stand out.",
+    "category": "genz",
+    "register": "internet",
+    "status": "declining",
+    "difficulty": 2,
+    "tones": [
+      "playful",
+      "humorous"
+    ],
+    "usageContext": "Used about a person, a moment, or a mood: \"She walked in with total main character energy.\" It can be positive (confidence) or teasing (a bit self-centered). It rose on TikTok around 2020 and is still understood but past its peak.",
+    "avoidWhen": "Not a fitting way to describe someone you want to criticize seriously; it usually sounds playful.",
+    "warnings": [
+      "informal"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Why are you wearing sunglasses at night?"
+          },
+          {
+            "speaker": "B",
+            "text": "Because it gives me main character energy."
+          },
+          {
+            "speaker": "A",
+            "text": "Fair enough, you look great."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "slay",
+      "its-giving"
+    ],
+    "keywords": [
+      "main character",
+      "energy",
+      "başrol",
+      "özgüven",
+      "tiktok"
+    ]
+  },
+  {
+    "id": "delulu",
+    "term": "delulu",
+    "meaningTr": "Gerçekle bağı kopmuş gibi, hayalperest. Genelde bir şeyin olacağına gereğinden fazla inanan ya da bunu şaka yollu söyleyen kişi için kullanılır.",
+    "explanationEn": "Short for 'delusional'; used jokingly for someone who believes something unlikely will happen.",
+    "category": "genz",
+    "register": "internet",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "humorous",
+      "ironic"
+    ],
+    "usageContext": "Often used with a self-aware joke: \"I'm delulu, but I think he likes me.\" The phrase \"delulu is the solulu\" means that believing something will happen can help make it happen. It can also be a mild insult, so tone matters.",
+    "avoidWhen": "When someone is truly distressed or has a real mental-health issue; it makes light of a serious word.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "I think the singer noticed me in the crowd."
+          },
+          {
+            "speaker": "B",
+            "text": "You were in row forty. You're so delulu."
+          },
+          {
+            "speaker": "A",
+            "text": "Let me have this!"
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "situationship",
+      "main-character-energy"
+    ],
+    "keywords": [
+      "delulu",
+      "delusional",
+      "hayalperest",
+      "abartılı beklenti"
+    ],
+    "sources": [
+      "Cambridge Dictionary added 'delulu' in 2023"
+    ]
+  }
+]

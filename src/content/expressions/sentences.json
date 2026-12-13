@@ -1,0 +1,196 @@
+[
+  {
+    "id": "im-down",
+    "term": "I'm down",
+    "meaningTr": "Olurum, varım; bir plana ya da öneriye katılmaya hazırım.",
+    "explanationEn": "A casual way to say you agree to a plan or would like to join.",
+    "category": "sentences",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual",
+      "enthusiastic"
+    ],
+    "usageContext": "Often followed by 'for' or 'to': \"I'm down for pizza.\" \"I'm down to go.\" Can also be used alone as an answer. In some contexts it can mean 'ready for anything'.",
+    "avoidWhen": "Avoid in formal invitations; use 'I'd love to' instead.",
+    "warnings": [
+      "informal"
+    ],
+    "regions": [
+      "US"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Do you want to see a movie tonight?"
+          },
+          {
+            "speaker": "B",
+            "text": "Sure, I'm down. What time?"
+          },
+          {
+            "speaker": "A",
+            "text": "Eight o'clock works for me."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "bet",
+      "fair-enough"
+    ],
+    "keywords": [
+      "im down",
+      "i'm down",
+      "varım",
+      "olurum",
+      "katılmak"
+    ]
+  },
+  {
+    "id": "its-not-that-deep",
+    "term": "it's not that deep",
+    "meaningTr": "'O kadar büyütülecek bir şey değil.' Birini bir konuyu fazla ciddiye almamaya çağırır.",
+    "explanationEn": "Used to say something is not as important or serious as someone is making it.",
+    "category": "sentences",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 2,
+    "tones": [
+      "supportive",
+      "dismissive"
+    ],
+    "usageContext": "Said to calm someone or to put a problem in perspective: \"Relax, it's not that deep.\" It can be kind, or it can sound dismissive if the person is truly upset.",
+    "avoidWhen": "When someone is sharing a real problem; it can feel like you are dismissing their feelings.",
+    "warnings": [
+      "informal",
+      "context-dependent"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "I'm so worried that she read my message and didn't reply."
+          },
+          {
+            "speaker": "B",
+            "text": "It's not that deep. She's probably just busy."
+          },
+          {
+            "speaker": "A",
+            "text": "You're right. I'm overthinking."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "ill-pass",
+      "fair-enough"
+    ],
+    "keywords": [
+      "its not that deep",
+      "it's not that deep",
+      "büyütme",
+      "abartma",
+      "rahat ol"
+    ]
+  },
+  {
+    "id": "ill-pass",
+    "term": "I'll pass",
+    "meaningTr": "Hayır, bu sefer geçeyim. Bir teklifi kibarca reddetmenin kısa yolu.",
+    "explanationEn": "A polite and direct way to decline an offer or invitation.",
+    "category": "sentences",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual"
+    ],
+    "usageContext": "Used as a reply: \"Want some cake?\" \"I'll pass, thanks.\" It is polite but firm. With a certain tone it can also sound cold or uninterested.",
+    "avoidWhen": "When you want to sound warm and regretful, add a reason: \"I'd love to, but I can't.\"",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "We're going bowling tonight. Want to come?"
+          },
+          {
+            "speaker": "B",
+            "text": "I'll pass this time. I'm exhausted."
+          },
+          {
+            "speaker": "A",
+            "text": "No worries, maybe next time."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "im-down",
+      "fair-enough"
+    ],
+    "keywords": [
+      "ill pass",
+      "i'll pass",
+      "reddetmek",
+      "hayır demek",
+      "kibarca"
+    ]
+  },
+  {
+    "id": "fair-enough",
+    "term": "fair enough",
+    "meaningTr": "Haklısın, mantıklı, tamam. Karşıdakinin görüşünü ya da gerekçesini kabul ettiğini gösterir.",
+    "explanationEn": "Used to accept what someone said as reasonable, even if you may not fully agree.",
+    "category": "sentences",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual",
+      "supportive"
+    ],
+    "usageContext": "Said as a reply to an explanation or a point: \"I don't eat meat.\" \"Fair enough.\" It is widely used in British and American English. Said flatly, it can mean 'I accept this but I'm not convinced'.",
+    "avoidWhen": "It is polite; the tone is what matters. A flat tone can sound like you are shutting the conversation down.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "I can't come on Friday. I have an early flight on Saturday."
+          },
+          {
+            "speaker": "B",
+            "text": "Fair enough. We'll see you next week."
+          },
+          {
+            "speaker": "A",
+            "text": "Thanks for understanding."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "im-down",
+      "ill-pass"
+    ],
+    "keywords": [
+      "fair enough",
+      "haklısın",
+      "mantıklı",
+      "kabul"
+    ]
+  }
+]

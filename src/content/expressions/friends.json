@@ -1,0 +1,189 @@
+[
+  {
+    "id": "bestie",
+    "term": "bestie",
+    "meaningTr": "En yakın arkadaş ya da çok yakın bir arkadaşa seslenmek için kullanılan sevgi sözcüğü.",
+    "explanationEn": "A friendly short form of 'best friend', also used as a warm way to address a close friend.",
+    "category": "friends",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "affectionate",
+      "casual"
+    ],
+    "usageContext": "Used as a name for a friend or when speaking to them: \"Hey bestie!\" \"This is my bestie, Ana.\" It can also be used lightly with someone you are friendly with, even if they aren't your closest friend.",
+    "avoidWhen": "In formal or business contexts, or with someone you don't know, where it can sound too familiar.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Who are you texting?"
+          },
+          {
+            "speaker": "B",
+            "text": "My bestie. We're planning our trip."
+          },
+          {
+            "speaker": "A",
+            "text": "Tell her I said hi!"
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "hang-out",
+      "third-wheel"
+    ],
+    "keywords": [
+      "bestie",
+      "best friend",
+      "en yakın arkadaş",
+      "yakın arkadaş"
+    ]
+  },
+  {
+    "id": "third-wheel",
+    "term": "third wheel",
+    "meaningTr": "Bir çiftle birlikte olan ve kendini fazlalık hisseden üçüncü kişi.",
+    "explanationEn": "A person who joins two people who are a couple and feels like they are in the way.",
+    "category": "friends",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual",
+      "humorous"
+    ],
+    "usageContext": "Used with 'be': \"I don't want to be the third wheel.\" Or as a verb: \"I'm third-wheeling.\" Usually a light, funny complaint.",
+    "avoidWhen": "When talking to the couple, it can sound like blame; use it kindly or as a joke.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "Do you want to come to dinner with Sam and me?"
+          },
+          {
+            "speaker": "B",
+            "text": "I don't want to be a third wheel."
+          },
+          {
+            "speaker": "A",
+            "text": "You wouldn't be. Sam's bringing a friend, too."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "hang-out",
+      "bestie"
+    ],
+    "keywords": [
+      "third wheel",
+      "fazlalık",
+      "çift",
+      "üçüncü kişi"
+    ]
+  },
+  {
+    "id": "hang-out",
+    "term": "hang out",
+    "meaningTr": "Arkadaşlarla özel bir amaç olmadan vakit geçirmek.",
+    "explanationEn": "To spend relaxed time with someone, without a formal plan.",
+    "category": "friends",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual"
+    ],
+    "usageContext": "Used as a verb and as a noun phrase: \"Do you want to hang out this weekend?\" \"We just hung out at my place.\" It is very common and works in almost all casual situations. 'Hangout' (one word) is a noun for a place or an event.",
+    "avoidWhen": "It is not for formal meetings; use 'meet' or 'get together' instead.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "What are you doing this weekend?"
+          },
+          {
+            "speaker": "B",
+            "text": "Nothing much. Want to hang out?"
+          },
+          {
+            "speaker": "A",
+            "text": "Sure, let's get coffee."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "catch-up",
+      "bestie"
+    ],
+    "keywords": [
+      "hang out",
+      "hangout",
+      "vakit geçirmek",
+      "buluşmak"
+    ]
+  },
+  {
+    "id": "catch-up",
+    "term": "catch up",
+    "meaningTr": "Uzun süredir görüşmediğin biriyle son durumu konuşup haberleşmek.",
+    "explanationEn": "To talk with someone you haven't seen for a while and share what has happened in your lives.",
+    "category": "friends",
+    "register": "everyday",
+    "status": "current",
+    "difficulty": 1,
+    "tones": [
+      "casual",
+      "affectionate"
+    ],
+    "usageContext": "Often used as 'Let's catch up' or 'We should catch up soon.' It can also describe a quick call or a coffee. Also used as 'catch up on' something (to deal with something you missed).",
+    "avoidWhen": "It is also normal in a work setting, so there is little need to avoid it.",
+    "warnings": [
+      "informal"
+    ],
+    "examples": [
+      {
+        "lines": [
+          {
+            "speaker": "A",
+            "text": "It's been so long! How's everything?"
+          },
+          {
+            "speaker": "B",
+            "text": "Pretty good. We should catch up properly sometime."
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, let's get dinner next week."
+          }
+        ]
+      }
+    ],
+    "relatedIds": [
+      "hang-out",
+      "fomo"
+    ],
+    "keywords": [
+      "catch up",
+      "haberleşmek",
+      "uzun süre sonra",
+      "görüşmek"
+    ]
+  }
+]
