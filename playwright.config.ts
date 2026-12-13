@@ -9,7 +9,9 @@ export default defineConfig({
       name: "Mobile Chrome",
       use: {
         ...devices["Pixel 7"],
-        launchOptions: { executablePath: "/opt/pw-browsers/chromium" },
+        ...(process.env.PW_CHROMIUM_PATH
+          ? { launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH } }
+          : {}),
       },
     },
   ],

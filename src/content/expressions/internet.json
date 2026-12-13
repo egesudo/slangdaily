@@ -2,7 +2,7 @@
   {
     "id": "ratio",
     "term": "ratio",
-    "meaningTr": "Bir gönderiye gelen yanıtların ya da beğenilerin orijinal gönderiden fazla olması; bu, gönderinin tepki gördüğü anlamına gelir.",
+    "meaningTr": "Bir gönderiye gelen yanıtların (ya da alıntı gönderilerin) gönderinin aldığı beğeniden fazla olması; bu, gönderinin tepki çektiğini gösterir. Bir yanıtın, yanıt verdiği orijinal gönderiden daha çok beğeni alması için de kullanılır.",
     "explanationEn": "On social platforms, when replies to a post outnumber its likes or reposts, the post is said to be 'ratioed', which signals disapproval.",
     "category": "internet",
     "register": "platform-specific",
