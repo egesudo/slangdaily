@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { InstallPrompt } from "@/components/InstallPrompt";
 import { Header } from "@/components/shell/Header";
 import { TabBar } from "@/components/shell/TabBar";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
+  // Meta tags cannot use CSS variables, so these two values are raw hex mirroring --bg.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FAFAF7" },
     { media: "(prefers-color-scheme: dark)", color: "#0E0E0E" },
@@ -53,6 +55,7 @@ export default function RootLayout({
             <Header />
             <main>{children}</main>
           </div>
+          <InstallPrompt />
           <TabBar />
         </StoreProvider>
       </body>

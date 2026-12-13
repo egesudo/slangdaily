@@ -49,3 +49,9 @@ next-env.d.ts
 
 # superpowers scratch
 .superpowers/
+
+# serwist generated
+/public/sw.js
+/public/sw.js.map
+/public/swe-worker-*.js
+/public/swe-worker-*.js.map
