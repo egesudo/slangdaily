@@ -12,25 +12,23 @@ export function ExpressionCard({
   expression,
   index,
   total,
-  passive = false,
   animate = true,
 }: {
   expression: Expression;
   index: number;
   total: number;
   /** Not the visible card in the carousel: omit test ids (each exists once). */
-  passive?: boolean;
   animate?: boolean;
 }) {
   return (
     <article
-      data-testid={passive ? undefined : "card"}
+      data-testid="card"
       aria-label={`İfade ${index + 1} / ${total}`}
       className={`${animate ? "anim-card-fade " : ""}flex flex-col gap-4 rounded-card border-2 border-ink bg-surface p-5 shadow-block`}
     >
       <FlightLink
         href={`/e/${expression.id}`}
-        data-testid={passive ? undefined : "card-link"}
+        data-testid="card-link"
         className="flex flex-col gap-3"
       >
         <span className="flex flex-wrap items-center gap-2">
@@ -41,7 +39,7 @@ export function ExpressionCard({
         </span>
         <h2
           data-flight-term=""
-          data-testid={passive ? undefined : "card-term"}
+          data-testid="card-term"
           className="font-heading text-display font-bold tracking-tight text-balance"
         >
           {expression.term}
@@ -52,8 +50,8 @@ export function ExpressionCard({
         )}
       </FlightLink>
       <div className="flex items-center justify-between gap-2">
-        <StatusToggle expressionId={expression.id} passive={passive} />
-        <FavoriteButton expressionId={expression.id} passive={passive} />
+        <StatusToggle expressionId={expression.id} />
+        <FavoriteButton expressionId={expression.id} />
       </div>
     </article>
   );

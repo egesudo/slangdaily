@@ -52,7 +52,7 @@ export function FeedbackCard({
           aria-expanded={showTr}
           onClick={() => setShowTr((v) => !v)}
         >
-          <Languages size={18} aria-hidden="true" />
+          <Languages size={20} aria-hidden="true" />
           Türkçe açıkla
         </Button>
         {feedback.verdict === "natural" && expressionId && !learned && (

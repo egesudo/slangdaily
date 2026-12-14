@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { live } from "./helpers";
 
 // Count calls to document.startViewTransition without changing behaviour.
 async function spyOnViewTransitions(page: Page) {
@@ -52,7 +53,7 @@ test("back navigation does not start a view transition", async ({ page }) => {
 test("the Today card link flies too", async ({ page }) => {
   await spyOnViewTransitions(page);
   await page.goto("/");
-  await page.getByTestId("card-link").click();
+  await live(page, "card-link").click();
   await expect(page).toHaveURL(/\/e\/[a-z0-9-]+$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(await vtCount(page)).toBe(1);

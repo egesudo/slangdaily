@@ -107,9 +107,6 @@
   --radius-button: 12px;
 
   --shadow-block: 4px 4px 0 var(--block-shadow);
-
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
 html {
@@ -173,24 +170,6 @@ select {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
-  .block-press:active {
-    transform: none;
-  }
-  .press:active:not(:disabled),
-  .press:hover:not(:disabled):not(:active) {
-    transform: none;
-  }
-}
-
 /* ---- Motion (design §9) ---- */
 @keyframes check-pop {
   from {
@@ -232,6 +211,10 @@ select {
     opacity: 1;
     transform: none;
   }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 /* Opacity-only: a transform on a card inside the scroll-snap carousel makes
    browsers mis-scroll when automation/scrollIntoView targets its buttons. */
@@ -373,6 +356,9 @@ select {
     transform: scale(1);
   }
 }
+.pop {
+  animation: pop var(--dur-slow) var(--ease-spring);
+}
 @keyframes row-in {
   from {
     opacity: 0;
@@ -409,6 +395,9 @@ select {
     transform var(--dur-base) var(--ease-out),
     opacity var(--dur-fast) var(--ease-out);
 }
+.tab-indicator[data-instant="true"] {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
 /* Fill is "backwards" on purpose: a forwards fill would leave a transform on <main>
    and turn it into a containing block for position: fixed descendants. */
 @keyframes route-enter {
@@ -426,10 +415,6 @@ select {
 .route-enter { animation: route-enter 200ms var(--ease-out) backwards; }
 .route-forward { animation: route-forward var(--dur-slow) var(--ease-out) backwards; }
 .route-back { animation: route-back var(--dur-slow) var(--ease-out) backwards; }
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 @keyframes celebration-panel {
   from { opacity: 0; transform: translateY(12px) scale(0.97); }
   to { opacity: 1; transform: none; }
@@ -451,12 +436,6 @@ select {
 .celebration-panel { animation: celebration-panel var(--dur-slow) var(--ease-out) both; }
 .celebration-badge { animation: badge-pop 380ms var(--ease-spring) 120ms both; }
 .confetti { animation: confetti-burst 900ms var(--ease-out) 250ms both; }
-.tab-indicator[data-instant="true"] {
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-.pop {
-  animation: pop var(--dur-slow) var(--ease-spring);
-}
 /* First 8 children fade + rise, 30ms apart; the rest appear without delay. */
 .stagger-in > * {
   animation: row-in var(--dur-base) var(--ease-out) both;
@@ -495,6 +474,21 @@ select {
   animation: spin 0.7s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .block-press:active {
+    transform: none;
+  }
+  .press:active:not(:disabled),
+  .press:hover:not(:disabled):not(:active) {
+    transform: none;
+  }
   @keyframes route-enter { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
   @keyframes route-forward { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
   @keyframes route-back { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { live } from "./helpers";
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
@@ -23,7 +24,7 @@ test.describe("reduced motion", () => {
 
 test("favorite button pops and becomes pressed", async ({ page }) => {
   await page.goto("/");
-  const fav = page.getByTestId("favorite").first();
+  const fav = live(page, "favorite").first();
   await fav.click();
   await expect(fav).toHaveAttribute("aria-pressed", "true");
   await expect(fav).toHaveClass(/\bpop\b/);

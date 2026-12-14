@@ -35,6 +35,7 @@ function Explore() {
   const q = params.get("q") ?? "";
   // Local copy keeps typing responsive while the URL update is in flight.
   const [text, setText] = useState(q);
+  const [staggered, setStaggered] = useState(false);
   const catParam = params.get("cat");
   const category = CATEGORIES.find((c) => c === catParam);
   const statusParam = params.get("status") as StatusFilter | null;
@@ -119,7 +120,7 @@ function Explore() {
               body="Aramayı ya da filtreleri değiştirmeyi dene."
             />
           ) : (
-            <StaggerList className="flex flex-col gap-2">
+            <StaggerList played={staggered} setPlayed={setStaggered} className="flex flex-col gap-2">
               {results.map((e) => (
                 <ExpressionRow key={e.id} expression={e} />
               ))}

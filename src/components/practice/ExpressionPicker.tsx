@@ -37,7 +37,7 @@ export function ExpressionPicker({
       <label className="relative block">
         <span className="sr-only">İfade ara</span>
         <Search
-          size={18}
+          size={20}
           aria-hidden="true"
           className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
         />

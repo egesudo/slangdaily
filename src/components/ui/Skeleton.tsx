@@ -13,3 +13,13 @@ export function SkeletonRows({ count = 6 }: { count?: number }) {
     </div>
   );
 }
+
+/** A single large placeholder, announced like SkeletonRows. */
+export function SkeletonBlock({ className = "" }: { className?: string }) {
+  return (
+    <div role="status" aria-busy="true">
+      <span className="sr-only">Yükleniyor</span>
+      <Skeleton className={className} />
+    </div>
+  );
+}

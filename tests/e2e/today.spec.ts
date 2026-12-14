@@ -1,34 +1,35 @@
 import { expect, test } from "@playwright/test";
+import { live } from "./helpers";
 
 const eyebrow = (page: import("@playwright/test").Page) => page.getByTestId("today-eyebrow");
 
 test("shows today's card and moves to the next", async ({ page }) => {
   await page.goto("/");
   await expect(eyebrow(page)).toContainText("BUGÜN · 0/5");
-  const first = await page.getByTestId("card-term").textContent();
+  const first = await live(page, "card-term").textContent();
   await page.getByTestId("next-card").click();
-  await expect(page.getByTestId("card")).toHaveAttribute("aria-label", "İfade 2 / 5");
-  expect(await page.getByTestId("card-term").textContent()).not.toBe(first);
+  await expect(live(page, "card")).toHaveAttribute("aria-label", "İfade 2 / 5");
+  expect(await live(page, "card-term").textContent()).not.toBe(first);
 });
 
 test("marking learned updates the counter and survives reload", async ({ page }) => {
   await page.goto("/");
-  const first = await page.getByTestId("card-term").textContent();
-  await page.getByTestId("mark-learned").click();
+  const first = await live(page, "card-term").textContent();
+  await live(page, "mark-learned").click();
   await expect(eyebrow(page)).toContainText("1/5");
-  await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
+  await expect(live(page, "mark-learned")).toHaveAttribute("aria-pressed", "true");
   await page.reload();
   await expect(eyebrow(page)).toContainText("1/5");
-  await expect(page.getByTestId("card-term")).toHaveText(first!);
+  await expect(live(page, "card-term")).toHaveText(first!);
 });
 
 test("card opens detail, favorite toggles, back returns home", async ({ page }) => {
   await page.goto("/");
-  const term = await page.getByTestId("card-term").textContent();
-  await page.getByTestId("card-term").click();
+  const term = await live(page, "card-term").textContent();
+  await live(page, "card-term").click();
   await expect(page).toHaveURL(/\/e\/[a-z0-9-]+$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(term!);
-  const fav = page.getByTestId("favorite");
+  const fav = live(page, "favorite");
   await expect(fav).toHaveAttribute("aria-pressed", "false");
   await fav.click();
   await expect(fav).toHaveAttribute("aria-pressed", "true");
@@ -51,11 +52,11 @@ test.describe("midnight rollover", () => {
   test("a new day gets a new assignment when the tab becomes visible", async ({ page }) => {
     await page.clock.install({ time: new Date("2026-12-13T23:59:00Z") });
     await page.goto("/");
-    await expect(page.getByTestId("card-term")).toBeVisible();
-    const before = await page.getByTestId("card-term").textContent();
+    await expect(live(page, "card-term")).toBeVisible();
+    const before = await live(page, "card-term").textContent();
     await page.clock.fastForward("02:00");
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-    await expect(page.getByTestId("card-term")).not.toHaveText(before!);
+    await expect(live(page, "card-term")).not.toHaveText(before!);
     await page.goto("/today/history");
     await expect(page.getByTestId("history-2026-12-13")).toBeVisible();
   });
@@ -66,11 +67,11 @@ test("swiping the carousel keeps dots, counter and buttons in sync", async ({ pa
   await expect(page.getByTestId("prev-card")).toBeDisabled();
   await page.getByTestId("daily-carousel").evaluate((el) => el.scrollTo({ left: el.clientWidth }));
   await expect(page.getByTestId("dot-1")).toHaveAttribute("data-active", "true");
-  await expect(page.getByTestId("card")).toHaveAttribute("aria-label", "İfade 2 / 5");
+  await expect(live(page, "card")).toHaveAttribute("aria-label", "İfade 2 / 5");
   await expect(page.getByTestId("prev-card")).toBeEnabled();
   await page.getByTestId("next-card").click();
   await expect(page.getByTestId("dot-2")).toHaveAttribute("data-active", "true");
-  await expect(page.getByTestId("card")).toHaveAttribute("aria-label", "İfade 3 / 5");
+  await expect(live(page, "card")).toHaveAttribute("aria-label", "İfade 3 / 5");
 });
 
 test("arrow keys move the carousel", async ({ page }) => {
@@ -84,8 +85,8 @@ test("arrow keys move the carousel", async ({ page }) => {
 
 async function learnAll(page: import("@playwright/test").Page, count = 5) {
   for (let i = 0; i < count; i++) {
-    await page.getByTestId("mark-learned").click();
-    await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
+    await live(page, "mark-learned").click();
+    await expect(live(page, "mark-learned")).toHaveAttribute("aria-pressed", "true");
     if (i < count - 1) {
       await page.getByTestId("next-card").click();
       await expect(page.getByTestId(`dot-${i + 1}`)).toHaveAttribute("data-active", "true");
@@ -105,9 +106,9 @@ test("finishing the daily goal celebrates once and persists the day", async ({ p
   await expect(page.getByTestId("today-eyebrow")).toContainText("5/5");
   await expect(page.getByTestId("celebration")).toHaveCount(0);
   // Un-mark and re-mark (4 -> 5): only the persisted celebratedDate prevents a second overlay.
-  await page.getByTestId("mark-not-learned").click();
+  await live(page, "mark-not-learned").click();
   await expect(page.getByTestId("today-eyebrow")).toContainText("4/5");
-  await page.getByTestId("mark-learned").click();
+  await live(page, "mark-learned").click();
   await expect(page.getByTestId("today-eyebrow")).toContainText("5/5");
   await page.waitForTimeout(500);
   await expect(page.getByTestId("celebration")).toHaveCount(0);
@@ -130,15 +131,15 @@ test("celebrates when the 5th card is marked on its detail page", async ({ page 
   await learnAll(page, 4);
   await page.getByTestId("next-card").click();
   await expect(page.getByTestId("dot-4")).toHaveAttribute("data-active", "true");
-  await page.getByTestId("card-term").click();
+  await live(page, "card-term").click();
   await expect(page).toHaveURL(/\/e\//);
-  await page.getByTestId("mark-learned").click();
+  await live(page, "mark-learned").click();
   await expect(page.getByTestId("celebration")).toBeVisible();
 });
 
 test("arrow keys from a control inside a slide keep keyboard focus", async ({ page }) => {
   await page.goto("/");
-  await page.getByTestId("mark-not-learned").focus();
+  await live(page, "mark-not-learned").focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByTestId("dot-1")).toHaveAttribute("data-active", "true");
   await expect(page.getByTestId("daily-carousel")).toBeFocused();
@@ -150,7 +151,7 @@ test("counter rolls only when the value changes, not on first render", async ({ 
   await page.goto("/");
   await expect(eyebrow(page)).toContainText("BUGÜN · 0/5");
   await expect(eyebrow(page).locator(".roll-in")).toHaveCount(0);
-  await page.getByTestId("mark-learned").click();
+  await live(page, "mark-learned").click();
   await expect(eyebrow(page)).toContainText("1/5");
   await expect(eyebrow(page).locator(".roll-in")).toHaveText("1");
 });
@@ -161,19 +162,19 @@ test.describe("auto-advance", () => {
 
   test("moves to the next card after marking learned (default on)", async ({ page }) => {
     await page.goto("/");
-    await page.getByTestId("mark-learned").click();
+    await live(page, "mark-learned").click();
     await expect(dotActive(page, 1)).toHaveAttribute("data-active", "true", { timeout: 2000 });
-    await expect(page.getByTestId("card")).toHaveAttribute("aria-label", "İfade 2 / 5");
+    await expect(live(page, "card")).toHaveAttribute("aria-label", "İfade 2 / 5");
   });
 
   test("does not move when un-marking", async ({ page }) => {
     await page.goto("/");
-    await page.getByTestId("mark-learned").click();
+    await live(page, "mark-learned").click();
     await expect(dotActive(page, 1)).toHaveAttribute("data-active", "true", { timeout: 2000 });
     await page.getByTestId("prev-card").click();
     await expect(dotActive(page, 0)).toHaveAttribute("data-active", "true");
-    await page.getByTestId("mark-not-learned").click(); // un-mark
-    await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "false");
+    await live(page, "mark-not-learned").click(); // un-mark
+    await expect(live(page, "mark-learned")).toHaveAttribute("aria-pressed", "false");
     await page.waitForTimeout(1500);
     await expect(dotActive(page, 0)).toHaveAttribute("data-active", "true");
   });
@@ -185,8 +186,8 @@ test.describe("auto-advance", () => {
     await toggle.uncheck();
     await expect(toggle).not.toBeChecked();
     await page.getByTestId("tab-today").click();
-    await page.getByTestId("mark-learned").click();
-    await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
+    await live(page, "mark-learned").click();
+    await expect(live(page, "mark-learned")).toHaveAttribute("aria-pressed", "true");
     await page.waitForTimeout(1500);
     await expect(dotActive(page, 0)).toHaveAttribute("data-active", "true");
     // The choice survives a reload.
@@ -207,8 +208,8 @@ test.describe("auto-advance", () => {
         page.getByTestId("daily-carousel").evaluate((el) => Math.abs(el.scrollLeft - 4 * el.clientWidth) < 2),
       )
       .toBe(true);
-    await page.getByTestId("mark-learned").click();
-    await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
+    await live(page, "mark-learned").click();
+    await expect(live(page, "mark-learned")).toHaveAttribute("aria-pressed", "true");
     await page.waitForTimeout(1500);
     await expect(dotActive(page, 4)).toHaveAttribute("data-active", "true");
   });
@@ -218,7 +219,7 @@ test("goal ring fills as cards are learned", async ({ page }) => {
   await page.goto("/");
   const ring = page.getByTestId("goal-ring");
   await expect(ring).toHaveAttribute("data-progress", "0");
-  await page.getByTestId("mark-learned").click();
+  await live(page, "mark-learned").click();
   await expect(ring).toHaveAttribute("data-progress", "0.2");
   await expect(ring).toHaveAttribute("aria-label", "Günlük hedef: 1/5");
   await expect(page.getByTestId("goal-ring-check")).toHaveCount(0);

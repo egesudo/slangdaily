@@ -30,6 +30,7 @@ export default function VocabPage() {
   const favorites = useFavorites();
   const assignments = useAssignments();
   const [tab, setTab] = useState<Tab>("learned");
+  const [staggered, setStaggered] = useState(false);
 
   if (!statusMap || !favorites || !assignments) return <SkeletonRows />;
 
@@ -59,7 +60,7 @@ export default function VocabPage() {
       {items.length === 0 ? (
         <EmptyState illustration="vocab" title={EMPTY[tab].title} body={EMPTY[tab].body} />
       ) : (
-        <StaggerList as="ul" className="flex flex-col gap-3">
+        <StaggerList played={staggered} setPlayed={setStaggered} as="ul" className="flex flex-col gap-3">
           {items.map((e) => (
             <li key={e.id} className="flex flex-col gap-2">
               <ExpressionRow expression={e} />

@@ -83,7 +83,7 @@ export function ChatThread({
             {error}
           </p>
           <Button data-testid="retry" onClick={onRetry}>
-            <RefreshCw size={18} aria-hidden="true" />
+            <RefreshCw size={20} aria-hidden="true" />
             Tekrar dene
           </Button>
         </div>

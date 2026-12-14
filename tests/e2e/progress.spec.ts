@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { live } from "./helpers";
 
 test("fresh profile shows zeros everywhere", async ({ page }) => {
   await page.goto("/progress");
@@ -11,9 +12,9 @@ test("fresh profile shows zeros everywhere", async ({ page }) => {
 
 test("stats follow learned marks and unmarks", async ({ page }) => {
   await page.goto("/");
-  await page.getByTestId("mark-learned").click();
+  await live(page, "mark-learned").click();
   await page.getByTestId("next-card").click();
-  await page.getByTestId("mark-learned").click();
+  await live(page, "mark-learned").click();
   await expect(page.getByTestId("today-eyebrow")).toContainText("2/5");
 
   await expect(page.getByTestId("header-streak")).toHaveAttribute("aria-label", "Seri: 1 gün");
@@ -24,7 +25,7 @@ test("stats follow learned marks and unmarks", async ({ page }) => {
   await expect(page.getByRole("img", { name: /Son 7 gün/ })).toBeVisible();
 
   await page.getByTestId("tab-today").click();
-  await page.getByTestId("mark-not-learned").click();
+  await live(page, "mark-not-learned").click();
   await page.getByTestId("tab-progress").click();
   await expect(page.getByTestId("stat-learned")).toHaveText("1");
   await expect(page.getByTestId("stat-not-learned")).toHaveText("1");

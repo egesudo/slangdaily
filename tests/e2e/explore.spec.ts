@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { live } from "./helpers";
 
 test("typing a query filters the list", async ({ page }) => {
   await page.goto("/explore");
@@ -39,8 +40,8 @@ test("category chip shows only that category", async ({ page }) => {
 test("learned filter shows an item marked in detail, after back navigation", async ({ page }) => {
   await page.goto("/explore");
   await page.getByTestId("row-gg").click();
-  await page.getByTestId("mark-learned").click();
-  await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
+  await live(page, "mark-learned").click();
+  await expect(live(page, "mark-learned")).toHaveAttribute("aria-pressed", "true");
   await page.goBack();
   await page.getByTestId("seg-learned").click();
   await expect(page.getByTestId("row-gg")).toBeVisible();

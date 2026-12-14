@@ -7,7 +7,7 @@ import { DailyCarousel } from "@/components/learn/DailyCarousel";
 import { GoalRing } from "@/components/learn/GoalRing";
 import { IconButton } from "@/components/ui/IconButton";
 import { RollingNumber } from "@/components/ui/RollingNumber";
-import { Skeleton } from "@/components/ui/Skeleton";
+import { SkeletonBlock } from "@/components/ui/Skeleton";
 import { getExpressions } from "@/content";
 import { useTodayAssignment } from "@/lib/useToday";
 import { useStatusMap } from "@/store/hooks";
@@ -63,11 +63,7 @@ export default function TodayPage() {
     });
   }, [statusMap, store]);
 
-  if (!assignment || !statusMap) return (
-      <div aria-busy="true">
-        <Skeleton className="h-[420px]" />
-      </div>
-    );
+  if (!assignment || !statusMap) return <SkeletonBlock className="h-[420px]" />;
 
   if (total === 0) {
     return (
@@ -101,7 +97,7 @@ export default function TodayPage() {
           onClick={() => go(index - 1)}
           className="disabled:opacity-30"
         >
-          <ChevronLeft size={24} aria-hidden="true" />
+          <ChevronLeft size={20} aria-hidden="true" />
         </IconButton>
         <div className="flex gap-2" aria-hidden="true">
           {items.map((e, i) => (
@@ -120,7 +116,7 @@ export default function TodayPage() {
           onClick={() => go(index + 1)}
           className="disabled:opacity-30"
         >
-          <ChevronRight size={24} aria-hidden="true" />
+          <ChevronRight size={20} aria-hidden="true" />
         </IconButton>
       </div>
       <Link

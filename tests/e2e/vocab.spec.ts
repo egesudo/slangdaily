@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { live } from "./helpers";
 
 test("status and favorite move items between lists independently", async ({ page }) => {
   await page.goto("/");
-  const term = (await page.getByTestId("card-term").textContent())!;
-  await page.getByTestId("mark-learned").click();
+  const term = (await live(page, "card-term").textContent())!;
+  await live(page, "mark-learned").click();
   await expect(page.getByTestId("today-eyebrow")).toContainText("1/5");
 
   await page.getByTestId("tab-vocab").click();
@@ -13,14 +14,14 @@ test("status and favorite move items between lists independently", async ({ page
   await expect(learnedRow).toContainText(term);
 
   // switch to "Henüz" inline: leaves Öğrendim, appears under Öğrenmedim
-  await page.getByTestId("mark-not-learned").click();
+  await live(page, "mark-not-learned").click();
   await expect(page.getByText("Henüz öğrendiğin ifade yok. Bugün'den başla.")).toBeVisible();
   await page.getByTestId("seg-not-learned").click();
   await expect(learnedRow).toHaveCount(1);
   await expect(learnedRow).toContainText(term);
 
   // favorite it: shows under Favoriler and stays under Öğrenmedim
-  await page.getByTestId("favorite").click();
+  await live(page, "favorite").click();
   await page.getByTestId("seg-favorites").click();
   await expect(learnedRow).toContainText(term);
   await page.getByTestId("seg-not-learned").click();

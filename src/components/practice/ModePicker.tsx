@@ -18,7 +18,7 @@ export function ModePicker({ onPick }: { onPick: (mode: PracticeMode) => void })
             onClick={() => onPick(mode)}
             className="flex min-h-11 w-full items-center gap-3 rounded-card border border-border bg-surface p-4 text-left"
           >
-            <Icon size={24} aria-hidden="true" className="shrink-0 text-accent-text" />
+            <Icon size={20} aria-hidden="true" className="shrink-0 text-accent-text" />
             <span className="flex flex-col">
               <span className="font-heading text-body-lg font-semibold">{title}</span>
               <span className="text-small text-muted">{hint}</span>

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { live } from "./helpers";
 import { expect, test } from "@playwright/test";
 
 test("theme choice applies and survives reload", async ({ page }) => {
@@ -23,7 +24,7 @@ test("backup download is a slangdaily JSON file", async ({ page }) => {
 
 test("an invalid backup is rejected and data stays", async ({ page }) => {
   await page.goto("/");
-  await page.getByTestId("mark-learned").click();
+  await live(page, "mark-learned").click();
   await expect(page.getByTestId("today-eyebrow")).toContainText("1/5");
 
   await page.getByRole("link", { name: "Ayarlar" }).click();
@@ -41,7 +42,7 @@ test("an invalid backup is rejected and data stays", async ({ page }) => {
 
 test("a valid backup replaces data after confirmation", async ({ page }) => {
   await page.goto("/");
-  await page.getByTestId("mark-learned").click();
+  await live(page, "mark-learned").click();
   await expect(page.getByTestId("today-eyebrow")).toContainText("1/5");
   await page.getByRole("link", { name: "Ayarlar" }).click();
   const [download] = await Promise.all([
@@ -76,7 +77,7 @@ test("manifest is standalone", async ({ request }) => {
 
 test("Today still loads offline after one visit", async ({ page, context }) => {
   await page.goto("/");
-  await expect(page.getByTestId("card-term")).toBeVisible();
+  await expect(live(page, "card-term")).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
@@ -85,5 +86,5 @@ test("Today still loads offline after one visit", async ({ page, context }) => {
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByTestId("card-term")).toBeVisible();
+  await expect(live(page, "card-term")).toBeVisible();
 });

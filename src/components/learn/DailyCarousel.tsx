@@ -82,7 +82,6 @@ export function DailyCarousel({
             expression={e}
             index={i}
             total={items.length}
-            passive={i !== index}
             animate={i === 0}
           />
         </div>
