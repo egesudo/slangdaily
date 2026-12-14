@@ -202,6 +202,19 @@ select {
     transform: scale(1);
   }
 }
+/* Title flight (View Transitions): the term group glides; the page crossfade stays short. */
+.vt-title {
+  view-transition-name: expr-title;
+}
+::view-transition-group(expr-title) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+  animation-timing-function: var(--ease-out);
+}
 /* Goal ring: arc fills/drains smoothly; the check scales around its own centre. */
 .goal-ring-arc {
   transition: stroke-dashoffset var(--dur-slow) var(--ease-out);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ConversationExample } from "@/components/learn/ConversationExample";
@@ -11,6 +12,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Chip } from "@/components/ui/Chip";
 import { WarningBadge } from "@/components/ui/WarningBadge";
 import { TONE_LABELS_TR, getExpression, getExpressions } from "@/content";
+import { signalDetailReady } from "@/lib/titleFlight";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -24,6 +26,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function ExpressionDetailPage() {
   const { id } = useParams<{ id: string }>();
   const e = getExpression(id);
+  useEffect(() => {
+    signalDetailReady();
+  }, [id]);
 
   if (!e) {
     return (
@@ -49,7 +54,7 @@ export default function ExpressionDetailPage() {
           {e.status === "declining" && <Chip>Eskiyor</Chip>}
           {e.status === "dated" && <Chip>Eski</Chip>}
         </div>
-        <h1 className="font-heading text-display font-bold tracking-tight text-balance">
+        <h1 className="vt-title font-heading text-display font-bold tracking-tight text-balance">
           {e.term}
         </h1>
         <p className="text-body-lg">{e.meaningTr}</p>

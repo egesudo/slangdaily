@@ -64,7 +64,11 @@ test("tab indicator slides and the screen gets an enter class", async ({ page })
   await expect(page.locator("main")).toHaveClass(/route-enter/);
 });
 
-test("opening a detail slides in from the right", async ({ page }) => {
+test("opening a detail slides in from the right (no view transitions)", async ({ page }) => {
+  // With View Transitions the title flight replaces this class (see title-flight.spec.ts).
+  await page.addInitScript(() => {
+    (document as unknown as { startViewTransition?: unknown }).startViewTransition = undefined;
+  });
   await page.goto("/explore");
   await page.locator('[data-testid^="row-"]').first().click();
   await expect(page).toHaveURL(/\/e\//);

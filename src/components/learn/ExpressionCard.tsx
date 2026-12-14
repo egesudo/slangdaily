@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { ConversationExample } from "@/components/learn/ConversationExample";
+import { FlightLink } from "@/components/learn/FlightLink";
 import { FavoriteButton } from "@/components/learn/FavoriteButton";
 import { StatusToggle } from "@/components/learn/StatusToggle";
 import { CategoryChip } from "@/components/ui/CategoryChip";
@@ -28,7 +28,7 @@ export function ExpressionCard({
       aria-label={`İfade ${index + 1} / ${total}`}
       className={`${animate ? "anim-card-fade " : ""}flex flex-col gap-4 rounded-card border-2 border-ink bg-surface p-5 shadow-block`}
     >
-      <Link
+      <FlightLink
         href={`/e/${expression.id}`}
         data-testid={passive ? undefined : "card-link"}
         className="flex flex-col gap-3"
@@ -40,6 +40,7 @@ export function ExpressionCard({
           ))}
         </span>
         <h2
+          data-flight-term=""
           data-testid={passive ? undefined : "card-term"}
           className="font-heading text-display font-bold tracking-tight text-balance"
         >
@@ -49,7 +50,7 @@ export function ExpressionCard({
         {expression.examples[0] && (
           <ConversationExample example={expression.examples[0]} animate />
         )}
-      </Link>
+      </FlightLink>
       <div className="flex items-center justify-between gap-2">
         <StatusToggle expressionId={expression.id} passive={passive} />
         <FavoriteButton expressionId={expression.id} passive={passive} />

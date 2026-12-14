@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { isFlightActive } from "@/lib/titleFlight";
 
 // Counts back/forward navigations (popstate fires before the route renders). A counter,
 // not a flag, so there is nothing to reset and no race with a pending commit.
@@ -27,8 +28,8 @@ function transitionFor(pathname: string, pop: boolean): string {
  * Wraps the page content (not the shell) and keys it by pathname so each screen
  * gets a short CSS enter animation. Pure CSS: the shell never remounts, and only
  * transform/opacity animate so layout and scroll restoration are untouched.
- * document.startViewTransition is deliberately not used: it would snapshot and
- * delay the commit of the App Router transition for no gain over these classes.
+ * The one exception is the title flight (lib/titleFlight.ts), which runs its own view
+ * transition for forward taps on an expression; this wrapper then skips its class.
  */
 export function RouteTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -39,7 +40,9 @@ export function RouteTransition({ children }: { children: ReactNode }) {
   });
   let cls = state.cls;
   if (state.path !== pathname) {
-    cls = transitionFor(pathname, nav.pops !== state.pops);
+    // A title flight is the forward motion; don't stack the CSS one on top of it.
+    const pop = nav.pops !== state.pops;
+    cls = !pop && isFlightActive() ? "" : transitionFor(pathname, pop);
     setState({ path: pathname, cls, pops: nav.pops });
   }
   return (
