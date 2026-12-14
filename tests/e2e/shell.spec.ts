@@ -73,6 +73,9 @@ test("opening a detail slides in from the right", async ({ page }) => {
 
 test("browser back into a tab slides in from the left", async ({ page }) => {
   await page.goto("/explore");
+  // The list's stagger class is removed by a client effect: proof the app has hydrated,
+  // so the row click is a client-side navigation (history.pushState) and back is a popstate.
+  await expect(page.locator(".stagger-in")).toHaveCount(0);
   await page.locator('[data-testid^="row-"]').first().click();
   await expect(page).toHaveURL(/\/e\//);
   await page.goBack();

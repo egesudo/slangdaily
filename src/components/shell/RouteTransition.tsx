@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
-// Set by the browser's back/forward navigation, which fires before the route renders.
-const nav = { pop: false };
+// Counts back/forward navigations (popstate fires before the route renders). A counter,
+// not a flag, so there is nothing to reset and no race with a pending commit.
+const nav = { pops: 0 };
 if (typeof window !== "undefined") {
   window.addEventListener("popstate", () => {
-    nav.pop = true;
+    nav.pops += 1;
   });
 }
 
@@ -29,15 +30,16 @@ function transitionFor(pathname: string, pop: boolean): string {
  */
 export function RouteTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [state, setState] = useState<{ path: string; cls: string }>({ path: pathname, cls: "" });
+  const [state, setState] = useState<{ path: string; cls: string; pops: number }>({
+    path: pathname,
+    cls: "",
+    pops: nav.pops,
+  });
   let cls = state.cls;
   if (state.path !== pathname) {
-    cls = transitionFor(pathname, nav.pop);
-    setState({ path: pathname, cls });
+    cls = transitionFor(pathname, nav.pops !== state.pops);
+    setState({ path: pathname, cls, pops: nav.pops });
   }
-  useEffect(() => {
-    nav.pop = false;
-  }, [pathname]);
   return (
     <main key={pathname} className={cls}>
       {children}
