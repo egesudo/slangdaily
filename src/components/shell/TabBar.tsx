@@ -21,7 +21,7 @@ const TABS: { id: string; href: string; label: string; Icon: LucideIcon }[] = [
 ];
 
 function isActive(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
+  if (href === "/") return pathname === "/" || pathname === "/quiz";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

@@ -1,6 +1,9 @@
 import type { LemuMood } from "@/components/mascot/Lemu";
 
-export type MascotContext = "today" | "empty" | "practice" | "progress" | "celebrate";
+export type MascotContext = "today" | "empty" | "practice" | "progress" | "celebrate" | "quiz";
+
+/** Quick Quiz moment: before answering, after an answer, or the final score band. */
+export type QuizMoment = "start" | "correct" | "combo" | "wrong" | "great" | "ok" | "low";
 
 export interface MascotState {
   context: MascotContext;
@@ -12,6 +15,8 @@ export interface MascotState {
   hour: number;
   justLearned?: boolean;
   thinking?: boolean;
+  /** Quiz context only. In the quiz, `streak` is the in-quiz combo and done/total the score. */
+  quiz?: QuizMoment;
 }
 
 /** What Lemu feels. Order matters: the first matching rule wins. */
@@ -19,6 +24,10 @@ export function pickMood(s: MascotState): LemuMood {
   if (s.context === "celebrate") return "cheer";
   if (s.thinking) return "thinking";
   if (s.context === "empty") return "sleepy";
+  if (s.context === "quiz") {
+    const m = s.quiz ?? "start";
+    return m === "combo" || m === "great" ? "cheer" : m === "correct" || m === "ok" ? "happy" : "idle";
+  }
   if (s.context === "progress") return s.streakAtRisk ? "worried" : s.streak > 0 ? "happy" : "idle";
   if (s.total > 0 && s.done >= s.total) return "cheer";
   if (s.justLearned) return "happy";
@@ -64,6 +73,48 @@ export const LINE_POOLS = {
     "Ghostlama beni! {streak} günlük seri var.",
     "Bugün henüz başlamadık, seri bekliyor...",
   ],
+  "quiz:start": [
+    "Hadi bakalım! 5 soru, sen hazırsın.",
+    "Test zamanı! Lowkey heyecanlıyım.",
+    "Bildiklerini göster bestie!",
+    "5 soru, sıfır stres. Let's go!",
+  ],
+  "quiz:correct": [
+    "Doğru! Bu iş sende.",
+    "W cevap! Devam.",
+    "Yakaladın, no cap!",
+    "Tam isabet!",
+  ],
+  "quiz:combo": [
+    "{streak}x seri! On fire!",
+    "{streak} doğru üst üste, slay!",
+    "Durdurulamıyorsun: {streak}x!",
+    "Combo {streak}x! Main character enerjisi.",
+  ],
+  "quiz:wrong": [
+    "Olsun, şimdi öğrendin. Devam!",
+    "Yakın ama değil. Aşağıya bir bak.",
+    "Hata yapmak öğrenmenin parçası.",
+    "Sorun yok, bir dahakine kaparsın.",
+  ],
+  "quiz:great": [
+    "{done}/{total}! Resmen slay ettin.",
+    "{done}/{total}, efsane skor! GG.",
+    "Bu skor tam bir W: {done}/{total}.",
+    "{done}/{total}! Lemu gurur duyuyor.",
+  ],
+  "quiz:ok": [
+    "{done}/{total}, fena değil! Bir tur daha?",
+    "{done}/{total}. Tekrar listesine göz at.",
+    "İyi gidiyor: {done}/{total}. Devam!",
+    "{done}/{total}! Biraz tekrar, sonra full.",
+  ],
+  "quiz:low": [
+    "{done}/{total}. Olsun, tekrar edince oturur.",
+    "Zor bir turdu. Kartlara bir bak?",
+    "Her uzman bir zamanlar acemiydi.",
+    "{done}/{total}. Bir tur daha, sen yaparsın!",
+  ],
   "progress:idle": [
     "Seriyi başlatmak için bugün bir ifade öğren.",
     "Her gün biraz: slang böyle oturur.",
@@ -87,6 +138,7 @@ export const LINE_POOLS = {
 type PoolKey = keyof typeof LINE_POOLS;
 
 function poolKey(s: MascotState, mood: LemuMood): PoolKey {
+  if (s.context === "quiz") return `quiz:${s.quiz ?? "start"}`;
   if (s.context === "progress") return mood === "worried" ? "progress:worried" : mood === "happy" ? "progress:happy" : "progress:idle";
   if (mood === "cheer") return "today:cheer";
   if (mood === "happy") return "today:happy";

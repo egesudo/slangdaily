@@ -17,6 +17,13 @@ describe("pickMood", () => {
     [{ context: "progress", streak: 3 }, "happy"],
     [{ context: "progress", streak: 3, streakAtRisk: true }, "worried"],
     [{ context: "progress" }, "idle"],
+    [{ context: "quiz" }, "idle"],
+    [{ context: "quiz", quiz: "correct" }, "happy"],
+    [{ context: "quiz", quiz: "combo" }, "cheer"],
+    [{ context: "quiz", quiz: "wrong" }, "idle"],
+    [{ context: "quiz", quiz: "great" }, "cheer"],
+    [{ context: "quiz", quiz: "ok" }, "happy"],
+    [{ context: "quiz", quiz: "low" }, "idle"],
   ])("%o → %s", (patch, mood) => {
     expect(pickMood({ ...base, ...patch })).toBe(mood);
   });

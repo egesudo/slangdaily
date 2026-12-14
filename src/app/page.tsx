@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Zap } from "lucide-react";
 import { DailyCarousel } from "@/components/learn/DailyCarousel";
 import { GoalRing } from "@/components/learn/GoalRing";
 import { useJustIncreased, useShowMascot } from "@/components/mascot/hooks";
@@ -96,6 +96,14 @@ export default function TodayPage() {
         <p data-testid="today-eyebrow" className="text-micro font-semibold uppercase tracking-[0.04em] text-muted">
           BUGÜN · <RollingNumber value={learnedToday} />/{total} öğrenildi
         </p>
+        <Link
+          href="/quiz"
+          data-testid="quiz-start"
+          className="block-press ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-accent px-3.5 text-small font-bold text-on-accent shadow-block"
+        >
+          <Zap size={16} aria-hidden="true" className="fill-current" />
+          Hızlı Test
+        </Link>
       </div>
       {showMascot && (
         <MascotBubble
