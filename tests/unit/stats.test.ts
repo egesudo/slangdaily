@@ -110,6 +110,10 @@ describe("streakStatus", () => {
     const events = [ev("learned", "2026-03-09", "a"), ev("practice_message", "2026-03-10")];
     expect(streakStatus(events, "2026-03-10")).toEqual({ streak: 2, atRisk: false });
   });
+  it("counts a finished quiz as activity", () => {
+    const events: UserEvent[] = [{ type: "quiz_completed", at: 1, date: "2026-03-10", score: 3, total: 5 }];
+    expect(streakStatus(events, "2026-03-10")).toEqual({ streak: 1, atRisk: false });
+  });
   it("is not at risk with no streak", () => {
     expect(streakStatus([ev("practice_session", "2026-03-09")], "2026-03-10")).toEqual({ streak: 0, atRisk: false });
   });

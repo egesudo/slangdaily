@@ -18,10 +18,12 @@ const BackupDataSchema = z.object({
   events: z.array(
     z.object({
       id: z.number().optional(),
-      type: z.enum(["learned", "unlearned", "practice_message", "practice_session"]),
+      type: z.enum(["learned", "unlearned", "practice_message", "practice_session", "quiz_completed"]),
       expressionId: z.string().optional(),
       at: z.number(),
       date: z.string(),
+      score: z.number().optional(),
+      total: z.number().optional(),
     }),
   ),
   practiceSessions: z.array(

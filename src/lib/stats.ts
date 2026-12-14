@@ -27,7 +27,8 @@ export function computeStreak(activeDates: Set<string>, today: string): number {
 /** Days with learning or practice activity. */
 export function activeDatesOf(events: UserEvent[]): Set<string> {
   const days = new Set<string>();
-  for (const e of events) if (e.type === "learned" || e.type === "practice_message") days.add(e.date);
+  for (const e of events)
+    if (e.type === "learned" || e.type === "practice_message" || e.type === "quiz_completed") days.add(e.date);
   return days;
 }
 
@@ -57,17 +58,14 @@ export function computeStats({
 
   const learnedIdsByDate = new Map<string, Set<string>>();
   const practiceByDate = new Map<string, number>();
-  const activeDates = new Set<string>();
   let practiceSessions = 0;
   let practiceMessages = 0;
   for (const e of events) {
     if (e.type === "learned") {
-      activeDates.add(e.date);
       const ids = learnedIdsByDate.get(e.date) ?? new Set<string>();
       ids.add(e.expressionId ?? "");
       learnedIdsByDate.set(e.date, ids);
     } else if (e.type === "practice_message") {
-      activeDates.add(e.date);
       practiceMessages++;
       practiceByDate.set(e.date, (practiceByDate.get(e.date) ?? 0) + 1);
     } else if (e.type === "practice_session") {
@@ -89,7 +87,7 @@ export function computeStats({
   return {
     learnedTotal: learned.length,
     notLearnedTotal: notLearned.length,
-    streak: computeStreak(activeDates, today),
+    streak: computeStreak(activeDatesOf(events), today),
     week,
     thisWeekLearned,
     lastWeekLearned,

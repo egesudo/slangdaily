@@ -19,6 +19,14 @@ describe("backup", () => {
     expect(JSON.parse(text)).toMatchObject({ app: "slangdaily", version: BACKUP_VERSION });
   });
 
+  it("round-trips quiz results", () => {
+    const withQuiz: BackupData = {
+      ...data,
+      events: [...data.events, { id: 2, type: "quiz_completed", at: 9, date: "2026-12-13", score: 4, total: 5 }],
+    };
+    expect(parseBackup(serializeBackup(withQuiz, new Date("2026-12-13T10:00:00Z")))).toEqual({ ok: true, data: withQuiz });
+  });
+
   it("rejects non-JSON", () => {
     expect(parseBackup("{oops")).toEqual({ ok: false, errorTr: "Dosya okunamadı." });
   });

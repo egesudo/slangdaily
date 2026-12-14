@@ -24,7 +24,8 @@ export type EventType =
   | "learned"
   | "unlearned"
   | "practice_message"
-  | "practice_session";
+  | "practice_session"
+  | "quiz_completed";
 
 export interface UserEvent {
   id?: number;
@@ -32,6 +33,9 @@ export interface UserEvent {
   expressionId?: string;
   at: number;
   date: string;
+  /** quiz_completed only. */
+  score?: number;
+  total?: number;
 }
 
 export interface PracticeSession {
