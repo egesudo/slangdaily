@@ -213,3 +213,13 @@ test.describe("auto-advance", () => {
     await expect(dotActive(page, 4)).toHaveAttribute("data-active", "true");
   });
 });
+
+test("goal ring fills as cards are learned", async ({ page }) => {
+  await page.goto("/");
+  const ring = page.getByTestId("goal-ring");
+  await expect(ring).toHaveAttribute("data-progress", "0");
+  await page.getByTestId("mark-learned").click();
+  await expect(ring).toHaveAttribute("data-progress", "0.2");
+  await expect(ring).toHaveAttribute("aria-label", "Günlük hedef: 1/5");
+  await expect(page.getByTestId("goal-ring-check")).toHaveCount(0);
+});

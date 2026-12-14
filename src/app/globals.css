@@ -199,6 +199,14 @@ select {
     transform: scale(1);
   }
 }
+/* Goal ring: arc fills/drains smoothly; the check scales around its own centre. */
+.goal-ring-arc {
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+}
+.goal-ring-check {
+  transform-box: fill-box;
+  transform-origin: center;
+}
 @keyframes bubble-in {
   from {
     opacity: 0;
