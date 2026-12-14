@@ -217,6 +217,11 @@ select {
     transform: none;
   }
 }
+/* Opacity-only: a transform on a card inside the scroll-snap carousel makes
+   browsers mis-scroll when automation/scrollIntoView targets its buttons. */
+.anim-card-fade {
+  animation: celebration-in var(--dur-base) var(--ease-out) both;
+}
 .anim-card-enter {
   animation: card-enter var(--dur-base) var(--ease-out) both;
 }
@@ -288,6 +293,31 @@ select {
 .route-enter { animation: route-enter 200ms var(--ease-out) both; }
 .route-forward { animation: route-forward var(--dur-slow) var(--ease-out) both; }
 .route-back { animation: route-back var(--dur-slow) var(--ease-out) both; }
+@keyframes celebration-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes celebration-panel {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes badge-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes confetti-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  15% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1);
+  }
+}
+.celebration-overlay { animation: celebration-in var(--dur-base) var(--ease-out) both; }
+.celebration-panel { animation: celebration-panel var(--dur-slow) var(--ease-out) both; }
+.celebration-badge { animation: badge-pop 380ms var(--ease-spring) 120ms both; }
+.confetti { animation: confetti-burst 900ms var(--ease-out) 250ms both; }
 .pop {
   animation: pop var(--dur-slow) var(--ease-spring);
 }
@@ -335,6 +365,9 @@ select {
   .tab-indicator {
     transition: opacity var(--dur-fast) var(--ease-out);
   }
+  @keyframes celebration-panel { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
+  @keyframes badge-pop { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
+  .confetti { display: none; }
   @keyframes pop {
     from { transform: none; }
     to { transform: none; }

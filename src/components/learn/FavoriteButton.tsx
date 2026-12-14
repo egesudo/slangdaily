@@ -6,14 +6,14 @@ import { IconButton } from "@/components/ui/IconButton";
 import { useFavorites } from "@/store/hooks";
 import { useUserStore } from "@/store/provider";
 
-export function FavoriteButton({ expressionId }: { expressionId: string }) {
+export function FavoriteButton({ expressionId, passive = false }: { expressionId: string; passive?: boolean }) {
   const store = useUserStore();
   const isFav = useFavorites()?.has(expressionId) ?? false;
   // Pop only when the user turns the favorite on, never on initial render.
   const [popped, setPopped] = useState(false);
   return (
     <IconButton
-      data-testid="favorite"
+      data-testid={passive ? undefined : "favorite"}
       aria-label={isFav ? "Favorilerden çıkar" : "Favorilere ekle"}
       aria-pressed={isFav}
       className={popped ? "pop" : ""}

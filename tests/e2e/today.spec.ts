@@ -60,3 +60,44 @@ test.describe("midnight rollover", () => {
     await expect(page.getByTestId("history-2026-12-13")).toBeVisible();
   });
 });
+
+test("swiping the carousel keeps dots, counter and buttons in sync", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("prev-card")).toBeDisabled();
+  await page.getByTestId("daily-carousel").evaluate((el) => el.scrollTo({ left: el.clientWidth }));
+  await expect(page.getByTestId("dot-1")).toHaveAttribute("data-active", "true");
+  await expect(page.getByTestId("card")).toHaveAttribute("aria-label", "İfade 2 / 5");
+  await expect(page.getByTestId("prev-card")).toBeEnabled();
+  await page.getByTestId("next-card").click();
+  await expect(page.getByTestId("dot-2")).toHaveAttribute("data-active", "true");
+  await expect(page.getByTestId("card")).toHaveAttribute("aria-label", "İfade 3 / 5");
+});
+
+test("arrow keys move the carousel", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("daily-carousel").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("dot-1")).toHaveAttribute("data-active", "true");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByTestId("dot-0")).toHaveAttribute("data-active", "true");
+});
+
+test("finishing the daily goal celebrates once", async ({ page }) => {
+  await page.goto("/");
+  for (let i = 0; i < 5; i++) {
+    await page.getByTestId("mark-learned").click();
+    await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
+    if (i < 4) {
+      await page.getByTestId("next-card").click();
+      await expect(page.getByTestId(`dot-${i + 1}`)).toHaveAttribute("data-active", "true");
+    }
+  }
+  const dialog = page.getByTestId("celebration");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("Bugünkü hedef tamam!");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await page.reload();
+  await expect(page.getByTestId("today-eyebrow")).toContainText("5/5");
+  await expect(page.getByTestId("celebration")).toHaveCount(0);
+});

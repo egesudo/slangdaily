@@ -12,20 +12,25 @@ export function ExpressionCard({
   expression,
   index,
   total,
+  passive = false,
+  animate = true,
 }: {
   expression: Expression;
   index: number;
   total: number;
+  /** Not the visible card in the carousel: omit test ids (each exists once). */
+  passive?: boolean;
+  animate?: boolean;
 }) {
   return (
     <article
-      data-testid="card"
+      data-testid={passive ? undefined : "card"}
       aria-label={`İfade ${index + 1} / ${total}`}
-      className="anim-card-enter flex flex-col gap-4 rounded-card border-2 border-ink bg-surface p-5 shadow-block"
+      className={`${animate ? "anim-card-fade " : ""}flex flex-col gap-4 rounded-card border-2 border-ink bg-surface p-5 shadow-block`}
     >
       <Link
         href={`/e/${expression.id}`}
-        data-testid="card-link"
+        data-testid={passive ? undefined : "card-link"}
         className="flex flex-col gap-3"
       >
         <span className="flex flex-wrap items-center gap-2">
@@ -35,7 +40,7 @@ export function ExpressionCard({
           ))}
         </span>
         <h2
-          data-testid="card-term"
+          data-testid={passive ? undefined : "card-term"}
           className="font-heading text-display font-bold tracking-tight text-balance"
         >
           {expression.term}
@@ -46,8 +51,8 @@ export function ExpressionCard({
         )}
       </Link>
       <div className="flex items-center justify-between gap-2">
-        <StatusToggle expressionId={expression.id} />
-        <FavoriteButton expressionId={expression.id} />
+        <StatusToggle expressionId={expression.id} passive={passive} />
+        <FavoriteButton expressionId={expression.id} passive={passive} />
       </div>
     </article>
   );
