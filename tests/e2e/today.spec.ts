@@ -154,3 +154,62 @@ test("counter rolls only when the value changes, not on first render", async ({ 
   await expect(eyebrow(page)).toContainText("1/5");
   await expect(eyebrow(page).locator(".roll-in")).toHaveText("1");
 });
+
+test.describe("auto-advance", () => {
+  const dotActive = (page: import("@playwright/test").Page, i: number) =>
+    page.getByTestId(`dot-${i}`);
+
+  test("moves to the next card after marking learned (default on)", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("mark-learned").click();
+    await expect(dotActive(page, 1)).toHaveAttribute("data-active", "true", { timeout: 2000 });
+    await expect(page.getByTestId("card")).toHaveAttribute("aria-label", "İfade 2 / 5");
+  });
+
+  test("does not move when un-marking", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("mark-learned").click();
+    await expect(dotActive(page, 1)).toHaveAttribute("data-active", "true", { timeout: 2000 });
+    await page.getByTestId("prev-card").click();
+    await expect(dotActive(page, 0)).toHaveAttribute("data-active", "true");
+    await page.getByTestId("mark-not-learned").click(); // un-mark
+    await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "false");
+    await page.waitForTimeout(1500);
+    await expect(dotActive(page, 0)).toHaveAttribute("data-active", "true");
+  });
+
+  test("stays put when the setting is off", async ({ page }) => {
+    await page.goto("/settings");
+    const toggle = page.getByTestId("auto-advance");
+    await expect(toggle).toBeChecked();
+    await toggle.uncheck();
+    await expect(toggle).not.toBeChecked();
+    await page.getByTestId("tab-today").click();
+    await page.getByTestId("mark-learned").click();
+    await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(1500);
+    await expect(dotActive(page, 0)).toHaveAttribute("data-active", "true");
+    // The choice survives a reload.
+    await page.goto("/settings");
+    await expect(page.getByTestId("auto-advance")).not.toBeChecked();
+  });
+
+  test("does nothing on the last card", async ({ page }) => {
+    await page.goto("/");
+    for (let i = 1; i <= 4; i++) {
+      await page.getByTestId("next-card").click();
+      await expect(dotActive(page, i)).toHaveAttribute("data-active", "true");
+    }
+    await expect(dotActive(page, 4)).toHaveAttribute("data-active", "true");
+    // Let the smooth scroll finish so the click is not fighting it.
+    await expect
+      .poll(() =>
+        page.getByTestId("daily-carousel").evaluate((el) => Math.abs(el.scrollLeft - 4 * el.clientWidth) < 2),
+      )
+      .toBe(true);
+    await page.getByTestId("mark-learned").click();
+    await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(1500);
+    await expect(dotActive(page, 4)).toHaveAttribute("data-active", "true");
+  });
+});
