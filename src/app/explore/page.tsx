@@ -3,14 +3,13 @@
 import { Suspense, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
-import { CategoryIcon } from "@/components/icons/CategoryIcon";
+import { CategoryFilter } from "@/components/learn/CategoryFilter";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
-import { CATEGORY_BG } from "@/components/ui/CategoryChip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonRows } from "@/components/ui/Skeleton";
 import { StaggerList } from "@/components/ui/StaggerList";
 import { Segmented } from "@/components/ui/Segmented";
-import { CATEGORIES, CATEGORY_LABELS_TR, getAllExpressions, type Category } from "@/content";
+import { CATEGORIES, getAllExpressions, type Category } from "@/content";
 import { searchExpressions, type StatusFilter } from "@/lib/search";
 import { useToday } from "@/lib/useToday";
 import { deriveVocabLists } from "@/lib/vocab";
@@ -42,6 +41,11 @@ function Explore() {
   const status = STATUSES.find((s) => s === statusParam) ?? "all";
 
   const all = useMemo(() => getAllExpressions(), []);
+  const counts = useMemo(() => {
+    const n = Object.fromEntries(CATEGORIES.map((c) => [c, 0])) as Record<Category, number>;
+    for (const e of all) n[e.category] += 1;
+    return n;
+  }, [all]);
   const results = useMemo(() => {
     if (!statusMap || !favorites || !assignments) return undefined;
     const lists = deriveVocabLists({
@@ -91,25 +95,11 @@ function Explore() {
           className="min-h-11 min-w-0 flex-1 bg-transparent text-body outline-none"
         />
       </label>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-        {CATEGORIES.map((c: Category) => (
-          <button
-            key={c}
-            type="button"
-            data-testid={`cat-${c}`}
-            aria-pressed={category === c}
-            onClick={() => update({ cat: category === c ? undefined : c })}
-            className={`press inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-small font-semibold ${
-              category === c
-                ? `border-ink text-cat-ink ${CATEGORY_BG[c]}`
-                : "border-border bg-surface text-ink"
-            }`}
-          >
-            <CategoryIcon category={c} size={16} className="shrink-0" />
-            {CATEGORY_LABELS_TR[c]}
-          </button>
-        ))}
-      </div>
+      <CategoryFilter
+        selected={category}
+        counts={counts}
+        onToggle={(c) => update({ cat: category === c ? undefined : c })}
+      />
       <Segmented
         label="Durum filtresi"
         options={STATUS_OPTIONS}
