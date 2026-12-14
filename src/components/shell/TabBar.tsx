@@ -26,12 +26,21 @@ function isActive(pathname: string, href: string): boolean {
 
 export function TabBar() {
   const pathname = usePathname();
+  const activeIndex = TABS.findIndex((t) => isActive(pathname, t.href));
   return (
     <nav
       aria-label="Ana gezinme"
       className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="mx-auto flex max-w-[560px] items-stretch gap-1 px-2 py-2">
+      <ul className="relative mx-auto flex max-w-[560px] items-stretch gap-1 px-2 py-2">
+        {/* One pill that slides under the active tab: 5 equal slots, 4px gaps. */}
+        <li
+          aria-hidden="true"
+          data-testid="tab-indicator"
+          data-index={activeIndex}
+          className="tab-indicator pointer-events-none absolute bottom-2 left-2 top-2 rounded-button bg-accent"
+          style={{ ["--i" as string]: Math.max(activeIndex, 0), opacity: activeIndex < 0 ? 0 : 1 }}
+        />
         {TABS.map(({ id, href, label, Icon }) => {
           const active = isActive(pathname, href);
           return (
@@ -40,8 +49,8 @@ export function TabBar() {
                 href={href}
                 data-testid={`tab-${id}`}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-button px-1 py-1 text-micro font-semibold transition-colors duration-(--dur-fast) ${
-                  active ? "bg-accent text-on-accent" : "text-muted"
+                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-button relative px-1 py-1 text-micro font-semibold transition-colors duration-(--dur-fast) ${
+                  active ? "text-on-accent" : "text-muted"
                 }`}
               >
                 <Icon size={24} aria-hidden="true" />

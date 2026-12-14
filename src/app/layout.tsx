@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { Header } from "@/components/shell/Header";
+import { RouteTransition } from "@/components/shell/RouteTransition";
 import { TabBar } from "@/components/shell/TabBar";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { StoreProvider } from "@/store/provider";
@@ -53,7 +54,7 @@ export default function RootLayout({
         <StoreProvider>
           <div className="mx-auto min-h-dvh w-full max-w-[560px] px-4 pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+16px)]">
             <Header />
-            <main>{children}</main>
+            <RouteTransition>{children}</RouteTransition>
           </div>
           <InstallPrompt />
           <TabBar />
