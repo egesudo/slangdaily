@@ -46,9 +46,9 @@ export default function VocabPage() {
     favorites: all.filter((e) => favorites.has(e.id)).map((e) => e.id),
   };
   const options = [
-    { value: "learned" as const, label: `Öğrendim (${ids.learned.length})`, testId: "seg-learned" },
-    { value: "not_learned" as const, label: `Öğrenmedim (${ids.not_learned.length})`, testId: "seg-not-learned" },
-    { value: "favorites" as const, label: `Favoriler (${ids.favorites.length})`, testId: "seg-favorites" },
+    { value: "learned" as const, label: "Öğrendim", count: ids.learned.length, testId: "seg-learned" },
+    { value: "not_learned" as const, label: "Öğrenmedim", count: ids.not_learned.length, testId: "seg-not-learned" },
+    { value: "favorites" as const, label: "Favoriler", count: ids.favorites.length, testId: "seg-favorites" },
   ];
   const items = getExpressions(ids[tab]);
 

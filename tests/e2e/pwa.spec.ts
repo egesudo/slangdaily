@@ -36,7 +36,7 @@ test("an invalid backup is rejected and data stays", async ({ page }) => {
   await expect(page.getByText("Bu bir SlangDaily yedeği değil.")).toBeVisible();
 
   await page.getByTestId("tab-vocab").click();
-  await expect(page.getByTestId("seg-learned")).toContainText("(1)");
+  await expect(page.getByTestId("seg-learned-count")).toHaveText("1");
 });
 
 test("a valid backup replaces data after confirmation", async ({ page }) => {
@@ -53,7 +53,7 @@ test("a valid backup replaces data after confirmation", async ({ page }) => {
   page.once("dialog", (d) => void d.accept());
   await page.getByTestId("reset-all").click();
   await page.getByTestId("tab-vocab").click();
-  await expect(page.getByTestId("seg-learned")).toContainText("(0)");
+  await expect(page.getByTestId("seg-learned-count")).toHaveText("0");
 
   await page.getByRole("link", { name: "Ayarlar" }).click();
   page.once("dialog", (d) => {
@@ -63,7 +63,7 @@ test("a valid backup replaces data after confirmation", async ({ page }) => {
   await page.getByTestId("backup-file").setInputFiles({ name: "b.json", mimeType: "application/json", buffer });
   await expect(page.getByText("Yedek yüklendi.")).toBeVisible();
   await page.getByTestId("tab-vocab").click();
-  await expect(page.getByTestId("seg-learned")).toContainText("(1)");
+  await expect(page.getByTestId("seg-learned-count")).toHaveText("1");
 });
 
 test("manifest is standalone", async ({ request }) => {

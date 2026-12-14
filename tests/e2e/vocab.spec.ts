@@ -7,7 +7,7 @@ test("status and favorite move items between lists independently", async ({ page
   await expect(page.getByTestId("today-eyebrow")).toContainText("1/5");
 
   await page.getByTestId("tab-vocab").click();
-  await expect(page.getByTestId("seg-learned")).toContainText("(1)");
+  await expect(page.getByTestId("seg-learned-count")).toHaveText("1");
   const learnedRow = page.locator('[data-testid^="row-"]');
   await expect(learnedRow).toHaveCount(1);
   await expect(learnedRow).toContainText(term);
@@ -25,7 +25,7 @@ test("status and favorite move items between lists independently", async ({ page
   await expect(learnedRow).toContainText(term);
   await page.getByTestId("seg-not-learned").click();
   await expect(learnedRow).toContainText(term);
-  await expect(page.getByTestId("seg-favorites")).toContainText("(1)");
+  await expect(page.getByTestId("seg-favorites-count")).toHaveText("1");
 });
 
 test("empty states explain how items get there", async ({ page }) => {
