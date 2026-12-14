@@ -501,6 +501,19 @@ select {
 }
 .quiz-seg { transition: background-color var(--dur-base) var(--ease-out); }
 
+/* ---------- Gamification ---------- */
+.xp-float { animation: xp-float 1.25s var(--ease-out) both; }
+@keyframes xp-float {
+  0% { opacity: 0; transform: translateY(12px) scale(0.85); }
+  15% { opacity: 1; transform: translateY(0) scale(1.05); }
+  70% { opacity: 1; transform: translateY(-18px) scale(1); }
+  100% { opacity: 0; transform: translateY(-34px) scale(0.95); }
+}
+.toast-in { animation: toast-in var(--dur-slow) var(--ease-spring) both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-16px) scale(0.96); } to { opacity: 1; transform: none; } }
+.quest-bar { transition: width var(--dur-slow) var(--ease-out); }
+.level-ring-arc { transition: stroke-dashoffset var(--dur-slow) var(--ease-out); }
+
 /* ---------- Lemu (mascot) ---------- */
 .lemu {
   overflow: visible;
@@ -626,6 +639,8 @@ select {
   .quiz-shake {
     animation: none !important;
   }
+  @keyframes xp-float { 0%, 100% { opacity: 0; transform: none; } 15%, 70% { opacity: 1; transform: none; } }
+  @keyframes toast-in { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
   @keyframes quiz-card-in { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
   @keyframes pop {
     from { transform: none; }

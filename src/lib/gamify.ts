@@ -107,14 +107,14 @@ export const BADGES: Badge[] = [
   {
     id: "all",
     title: "Kütüphane Ustası",
-    hint: "Kütüphanedeki her ifadeyi öğren",
+    hint: "Hepsini öğren",
     test: (l) => all.every((e) => l.has(e.id)),
   },
   ...CATEGORIES.map(
     (c): Badge => ({
       id: `cat-${c}`,
       title: CATEGORY_LABELS_TR[c],
-      hint: `${CATEGORY_LABELS_TR[c]} kategorisini tamamla`,
+      hint: "Kategorideki her ifadeyi öğren",
       category: c,
       test: (l) => all.filter((e) => e.category === c).every((e) => l.has(e.id)),
     }),

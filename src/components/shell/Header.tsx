@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Settings } from "lucide-react";
 import { useState } from "react";
+import { LevelChip } from "@/components/gamify/LevelChip";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { LogoMark, StreakFlame } from "@/components/icons/BrandIcons";
 import { getAllExpressions } from "@/content";
@@ -60,6 +61,7 @@ export function Header() {
       </Link>
       <div className="flex items-center gap-1">
         <Streak />
+        <LevelChip />
         <Link
           href="/settings"
           aria-label="Ayarlar"

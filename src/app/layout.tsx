@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { FxPrefsSync } from "@/components/gamify/FxPrefsSync";
+import { GamifyToaster } from "@/components/gamify/GamifyToaster";
 import { DailyGoalCelebration } from "@/components/learn/DailyGoalCelebration";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { Header } from "@/components/shell/Header";
@@ -59,6 +61,8 @@ export default function RootLayout({
           </div>
           <InstallPrompt />
           <DailyGoalCelebration />
+          <GamifyToaster />
+          <FxPrefsSync />
           <TabBar />
         </StoreProvider>
       </body>

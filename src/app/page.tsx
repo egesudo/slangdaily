@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Zap } from "lucide-react";
 import { DailyCarousel } from "@/components/learn/DailyCarousel";
 import { GoalRing } from "@/components/learn/GoalRing";
+import { useGamify } from "@/components/gamify/hooks";
+import { QuestCard } from "@/components/gamify/QuestCard";
 import { useJustIncreased, useShowMascot } from "@/components/mascot/hooks";
 import { MascotBubble } from "@/components/mascot/MascotBubble";
 import { IconButton } from "@/components/ui/IconButton";
@@ -22,6 +24,7 @@ export default function TodayPage() {
   const statusMap = useStatusMap();
   const events = useEvents();
   const showMascot = useShowMascot();
+  const gamify = useGamify();
   const [pos, setPos] = useState({ date: "", index: 0 });
 
   const items = assignment ? getExpressions(assignment.ids) : [];
@@ -150,6 +153,7 @@ export default function TodayPage() {
           <ChevronRight size={20} aria-hidden="true" />
         </IconButton>
       </div>
+      {gamify && <QuestCard quests={gamify.quests} />}
       <Link
         href="/today/history"
         className="inline-flex min-h-11 items-center font-semibold text-accent-text underline"

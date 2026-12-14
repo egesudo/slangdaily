@@ -1,10 +1,14 @@
 "use client";
 
 import { useShowMascot } from "@/components/mascot/hooks";
+import { BadgeGrid } from "@/components/gamify/Badges";
+import { useGamify } from "@/components/gamify/hooks";
+import { LevelCard } from "@/components/gamify/LevelCard";
 import { MascotBubble } from "@/components/mascot/MascotBubble";
 import { StatTile } from "@/components/progress/StatTile";
 import { WeekBars } from "@/components/progress/WeekBars";
 import { getAllExpressions } from "@/content";
+import { BADGES } from "@/lib/gamify";
 import { computeStats, streakStatus } from "@/lib/stats";
 import { useToday } from "@/lib/useToday";
 import { useAssignments, useEvents, useStatusMap } from "@/store/hooks";
@@ -15,6 +19,7 @@ export default function ProgressPage() {
   const assignments = useAssignments();
   const events = useEvents();
   const showMascot = useShowMascot();
+  const gamify = useGamify();
   if (!statusMap || !assignments || !events) return <div aria-busy="true" />;
 
   const stats = computeStats({
@@ -40,6 +45,15 @@ export default function ProgressPage() {
           }}
         />
       )}
+      {gamify && (
+        <LevelCard
+          level={gamify.level.level}
+          title={gamify.level.title}
+          into={gamify.level.into}
+          need={gamify.level.need}
+          total={gamify.xp.total}
+        />
+      )}
       <div className="grid grid-cols-2 gap-3">
         <StatTile label="Öğrenilen" value={stats.learnedTotal} testId="stat-learned" />
         <StatTile label="Öğrenilmeyen" value={stats.notLearnedTotal} testId="stat-not-learned" />
@@ -53,6 +67,7 @@ export default function ProgressPage() {
           Bu hafta {stats.thisWeekLearned} · geçen hafta {stats.lastWeekLearned}
         </p>
       </div>
+      {gamify && <BadgeGrid badges={BADGES} earned={new Set(gamify.badges.map((b) => b.id))} />}
     </section>
   );
 }

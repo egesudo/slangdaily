@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { SkeletonBlock } from "@/components/ui/Skeleton";
 import { getAllExpressions, getExpression, getExpressions, type Expression } from "@/content";
 import { localDateKey } from "@/lib/dates";
+import { fx } from "@/lib/fx";
 import { buildQuiz, type QuizQuestion } from "@/lib/quiz";
 import { useTodayAssignment } from "@/lib/useToday";
 import { useStatusMap } from "@/store/hooks";
@@ -57,6 +58,7 @@ export default function QuizPage() {
   const right = picked !== null && picked === q?.answer;
 
   function pick(id: string) {
+    if (run && run.picked === null && !run.done) fx(id === run.questions[run.index].answer ? "correct" : "wrong");
     setRun((r) => {
       if (!r || r.picked !== null || r.done) return r; // one answer per question
       const ok = id === r.questions[r.index].answer;

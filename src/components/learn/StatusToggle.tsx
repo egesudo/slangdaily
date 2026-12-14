@@ -1,6 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
+import { fx } from "@/lib/fx";
 import { useStatusMap } from "@/store/hooks";
 import { useUserStore } from "@/store/provider";
 import type { StatusState } from "@/store/db";
@@ -16,7 +17,10 @@ export function StatusToggle({
   const state = useStatusMap()?.get(expressionId);
   const size = compact ? "min-h-11 px-3 text-small" : "min-h-11 px-4 text-body";
   const base = `inline-flex items-center justify-center gap-1 rounded-button border-2 border-ink font-semibold transition-colors duration-(--dur-base) ${size}`;
-  const set = (s: StatusState) => () => void store.setStatus(expressionId, s);
+  const set = (s: StatusState) => () => {
+    if (s === "learned" && state !== "learned") fx("learned");
+    void store.setStatus(expressionId, s);
+  };
   return (
     <div className="flex gap-2" role="group" aria-label="Öğrenme durumu">
       <button
