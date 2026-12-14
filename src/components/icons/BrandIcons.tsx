@@ -23,7 +23,7 @@ export function StreakFlame({ size = 24, lit = true }: { size?: number; lit?: bo
     <Svg size={size}>
       <path
         d="M12 3c.5 3.2 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2 .9-3.4 2-4.5.2 1.4.8 2.2 1.7 2.6C10 9 10.8 5.6 12 3z"
-        fill={lit ? "var(--cat-dating)" : "none"}
+        fill={lit ? "var(--flame)" : "none"}
         opacity={lit ? 1 : 0.55}
       />
     </Svg>

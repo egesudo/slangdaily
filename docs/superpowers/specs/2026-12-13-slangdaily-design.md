@@ -148,10 +148,10 @@ All text pairs checked against WCAG AA (4.5:1 normal text). Ratios measured.
 | `--surface` | `#FFFFFF` | `#1A1A1A` | cards, sheets |
 | `--ink` | `#111111` | `#F5F5F0` | primary text, block borders/shadows |
 | `--muted` | `#5C5C57` (6.4:1) | `#A3A3A0` (6.9:1 on surface) | secondary text |
-| `--border` | `#E4E4DF` | `#2A2A2A` | hairlines (decorative only) |
+| `--border` | `#E4E4DF` | `#3A3A3A` | hairlines (decorative only) |
 | `--accent` | `#C6F432` | `#C6F432` | fills: primary button, "Learned" state, active tab |
 | `--on-accent` | `#111111` (14.7:1) | `#111111` | text/icons on accent |
-| `--accent-text` | `#4D7A00` (4.9:1) | `#C6F432` (15.1:1) | accent used **as text** |
+| `--accent-text` | `#446B00` (6.0:1) | `#C6F432` (15.1:1) | accent used **as text** |
 | `--danger` | `#C62828` (5.4:1) | `#FF6B6B` (6.3:1) | errors, "potentially offensive" |
 | `--on-danger` | `#FFFFFF` (5.6:1) | `#111111` | text on danger fill |
 
@@ -162,7 +162,7 @@ shadow uses `#000000` and block borders use `--ink`.
 
 | Category | Fill |
 |---|---|
-| Everyday Slang | `#C6F432` |
+| Everyday Slang | `#4CC46F` |
 | Gen Z | `#FF7AC6` |
 | Social Media & Internet | `#7AB8FF` |
 | Dating & Relationships | `#FF9F5A` |
