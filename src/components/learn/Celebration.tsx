@@ -3,31 +3,9 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { CelebrationBadge, StreakFlame } from "@/components/icons/BrandIcons";
+import { Burst } from "@/components/decor/Burst";
 import { Lemu } from "@/components/mascot/Lemu";
 import { Button } from "@/components/ui/Button";
-
-// 12 pieces fanned around the badge; fixed values keep render pure and the burst tidy.
-const COLORS = [
-  "--cat-everyday",
-  "--cat-genz",
-  "--cat-internet",
-  "--cat-dating",
-  "--cat-friends",
-  "--cat-reactions",
-  "--cat-gaming",
-  "--cat-sentences",
-];
-const PIECES = Array.from({ length: 12 }, (_, i) => {
-  const angle = (i / 12) * Math.PI * 2 + (i % 2 ? 0.18 : 0);
-  const dist = i % 3 === 0 ? 118 : i % 3 === 1 ? 92 : 136;
-  return {
-    dx: Math.round(Math.cos(angle) * dist),
-    dy: Math.round(Math.sin(angle) * dist),
-    rot: (i * 47) % 180,
-    color: COLORS[i % COLORS.length],
-    round: i % 3 === 0,
-  };
-});
 
 export function Celebration({
   onClose,
@@ -81,21 +59,7 @@ export function Celebration({
           <div className="celebration-badge">
             {mascot ? <Lemu mood="cheer" size={112} /> : <CelebrationBadge size={96} />}
           </div>
-          {PIECES.map((p, i) => (
-            <span
-              key={i}
-              aria-hidden="true"
-              className={`confetti absolute left-1/2 top-1/2 size-2 border border-ink ${p.round ? "rounded-full" : "rounded-[2px]"}`}
-              style={
-                {
-                  background: `var(${p.color})`,
-                  "--dx": `${p.dx}px`,
-                  "--dy": `${p.dy}px`,
-                  "--rot": `${p.rot}deg`,
-                } as React.CSSProperties
-              }
-            />
-          ))}
+          <Burst variant="goal" />
         </div>
         <h2 id="celebration-title" className="font-heading text-h2 font-bold">
           Bugünkü hedef tamam!

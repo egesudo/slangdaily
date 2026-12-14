@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Zap } from "lucide-react";
+import { useLiveQuery } from "dexie-react-hooks";
 import { DailyCarousel } from "@/components/learn/DailyCarousel";
+import { SwipeDeck } from "@/components/learn/SwipeDeck";
+import { Segmented } from "@/components/ui/Segmented";
 import { GoalRing } from "@/components/learn/GoalRing";
 import { useGamify } from "@/components/gamify/hooks";
 import { QuestCard } from "@/components/gamify/QuestCard";
@@ -26,6 +29,10 @@ export default function TodayPage() {
   const showMascot = useShowMascot();
   const gamify = useGamify();
   const [pos, setPos] = useState({ date: "", index: 0 });
+  const view =
+    useLiveQuery(async () => ((await store.getSetting<string>("todayView")) === "deck" ? "deck" : "list"), [store]) ??
+    "list";
+  const setView = (v: "list" | "deck") => void store.setSetting("todayView", v);
 
   const items = assignment ? getExpressions(assignment.ids) : [];
   const total = items.length;
@@ -122,37 +129,52 @@ export default function TodayPage() {
           }}
         />
       )}
-      <DailyCarousel items={items} index={index} onIndexChange={go} />
-      <div className="flex items-center justify-between">
-        <IconButton
-          aria-label="Önceki ifade"
-          data-testid="prev-card"
-          disabled={index === 0}
-          onClick={() => go(index - 1)}
-          className="disabled:opacity-30"
-        >
-          <ChevronLeft size={20} aria-hidden="true" />
-        </IconButton>
-        <div className="flex gap-2" aria-hidden="true">
-          {items.map((e, i) => (
-            <span
-              key={e.id}
-              data-testid={`dot-${i}`}
-              data-active={i === index}
-              className={`size-2.5 rounded-full border border-ink ${i === index ? "bg-ink" : "bg-transparent"}`}
-            />
-          ))}
-        </div>
-        <IconButton
-          aria-label="Sonraki ifade"
-          data-testid="next-card"
-          disabled={index === total - 1}
-          onClick={() => go(index + 1)}
-          className="disabled:opacity-30"
-        >
-          <ChevronRight size={20} aria-hidden="true" />
-        </IconButton>
-      </div>
+      <Segmented
+        label="Görünüm"
+        value={view}
+        onChange={setView}
+        options={[
+          { value: "list", label: "Liste", testId: "view-list" },
+          { value: "deck", label: "Deste", testId: "view-deck" },
+        ]}
+      />
+      {view === "deck" ? (
+        <SwipeDeck items={items} showMascot={showMascot === true} onExit={() => setView("list")} />
+      ) : (
+        <>
+          <DailyCarousel items={items} index={index} onIndexChange={go} />
+          <div className="flex items-center justify-between">
+            <IconButton
+              aria-label="Önceki ifade"
+              data-testid="prev-card"
+              disabled={index === 0}
+              onClick={() => go(index - 1)}
+              className="disabled:opacity-30"
+            >
+              <ChevronLeft size={20} aria-hidden="true" />
+            </IconButton>
+            <div className="flex gap-2" aria-hidden="true">
+              {items.map((e, i) => (
+                <span
+                  key={e.id}
+                  data-testid={`dot-${i}`}
+                  data-active={i === index}
+                  className={`size-2.5 rounded-full border border-ink ${i === index ? "bg-ink" : "bg-transparent"}`}
+                />
+              ))}
+            </div>
+            <IconButton
+              aria-label="Sonraki ifade"
+              data-testid="next-card"
+              disabled={index === total - 1}
+              onClick={() => go(index + 1)}
+              className="disabled:opacity-30"
+            >
+              <ChevronRight size={20} aria-hidden="true" />
+            </IconButton>
+          </div>
+        </>
+      )}
       {gamify && <QuestCard quests={gamify.quests} />}
       <Link
         href="/today/history"

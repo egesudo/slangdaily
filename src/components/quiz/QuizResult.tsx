@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
+import { Burst } from "@/components/decor/Burst";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
 import { MascotBubble } from "@/components/mascot/MascotBubble";
 import { Button } from "@/components/ui/Button";
@@ -30,7 +31,8 @@ export function QuizResult({
           state={{ context: "quiz", quiz: band, done: score, total, streak: 0, streakAtRisk: false }}
         />
       )}
-      <div className="flex flex-col items-center gap-1 rounded-card border-2 border-ink bg-surface px-4 py-6 text-center shadow-block">
+      <div className="relative flex flex-col items-center gap-1 rounded-card border-2 border-ink bg-surface px-4 py-6 text-center shadow-block">
+        {score === total && total > 0 && <Burst variant="perfect" className="-top-24" />}
         <p className="text-micro font-semibold uppercase tracking-[0.04em] text-muted">Skorun</p>
         <p data-testid="quiz-score" aria-live="polite" className="font-heading text-display font-bold">
           <RollingNumber value={score} />/{total}

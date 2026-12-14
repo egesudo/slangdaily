@@ -7,6 +7,7 @@ import { ConversationExample } from "@/components/learn/ConversationExample";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
 import { FavoriteButton } from "@/components/learn/FavoriteButton";
 import { StatusToggle } from "@/components/learn/StatusToggle";
+import { Sticker } from "@/components/decor/Sticker";
 import { CategoryChip } from "@/components/ui/CategoryChip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Chip } from "@/components/ui/Chip";
@@ -47,8 +48,9 @@ export default function ExpressionDetailPage() {
   const related = getExpressions(e.relatedIds);
   return (
     <article className="flex flex-col gap-6 pb-4">
-      <header className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+      <header className="relative flex flex-col gap-3">
+        <Sticker category={e.category} size={60} className="absolute -top-1 right-3" />
+        <div className="flex flex-wrap items-center gap-2 pr-16">
           <CategoryChip category={e.category} />
           {e.register === "platform-specific" && <Chip>Platforma özgü</Chip>}
           {e.status === "declining" && <Chip>Eskiyor</Chip>}

@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { Trophy } from "lucide-react";
+import { Burst } from "@/components/decor/Burst";
 import { Lemu } from "@/components/mascot/Lemu";
 import { useShowMascot } from "@/components/mascot/hooks";
 import { BADGES, type Badge } from "@/lib/gamify";
@@ -93,13 +95,18 @@ export function GamifyToaster() {
             onClick={() => setToasts((all) => all.filter((x) => x.id !== t.id))}
             className="toast-in pointer-events-auto flex w-full max-w-[360px] items-center gap-3 rounded-card border-2 border-ink bg-surface px-3 py-2 text-left shadow-block"
           >
-            {t.kind === "level" ? (
-              showMascot ? (
-                <Lemu mood="cheer" size={48} branch={false} />
-              ) : null
-            ) : (
-              <BadgeMedal badge={t.badge} earned size={44} />
-            )}
+            <span className="relative flex size-12 shrink-0 items-center justify-center">
+              {t.kind === "level" ? (
+                showMascot ? (
+                  <Lemu mood="cheer" size={48} branch={false} />
+                ) : (
+                  <Trophy size={28} aria-hidden="true" />
+                )
+              ) : (
+                <BadgeMedal badge={t.badge} earned size={44} />
+              )}
+              <Burst variant={t.kind === "level" ? "level" : "badge"} />
+            </span>
             <span className="flex min-w-0 flex-col">
               <span className="font-heading text-body font-bold">
                 {t.kind === "level" ? `Seviye ${t.level}!` : `Yeni rozet: ${t.badge.title}`}

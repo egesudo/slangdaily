@@ -76,7 +76,7 @@ export function DailyCarousel({
           data-slide={i}
           // Off-screen slides stay readable mid-swipe but are not focusable or announced twice.
           {...(i === index ? {} : { inert: true, "aria-hidden": true })}
-          className="w-full shrink-0 snap-center snap-always pr-1.5 pb-1.5"
+          className="w-full shrink-0 snap-center snap-always pr-1.5 pb-1.5 pt-3"
         >
           <ExpressionCard
             expression={e}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Sticker } from "@/components/decor/Sticker";
 import { ConversationExample } from "@/components/learn/ConversationExample";
 import { FlightLink } from "@/components/learn/FlightLink";
 import { FavoriteButton } from "@/components/learn/FavoriteButton";
@@ -13,19 +14,23 @@ export function ExpressionCard({
   index,
   total,
   animate = true,
+  actions = true,
 }: {
   expression: Expression;
   index: number;
   total: number;
   /** Not the visible card in the carousel: omit test ids (each exists once). */
   animate?: boolean;
+  /** Show the learned/not-yet buttons (the swipe deck has its own). */
+  actions?: boolean;
 }) {
   return (
     <article
       data-testid="card"
       aria-label={`İfade ${index + 1} / ${total}`}
-      className={`${animate ? "anim-card-fade " : ""}flex flex-col gap-4 rounded-card border-2 border-ink bg-surface p-5 shadow-block`}
+      className={`${animate ? "anim-card-fade " : ""}relative flex flex-col gap-4 rounded-card border-2 border-ink bg-surface p-5 shadow-block`}
     >
+      <Sticker category={expression.category} size={52} className="absolute -top-3 right-3" />
       <FlightLink
         href={`/e/${expression.id}`}
         data-testid="card-link"
@@ -49,8 +54,8 @@ export function ExpressionCard({
           <ConversationExample example={expression.examples[0]} animate />
         )}
       </FlightLink>
-      <div className="flex items-center justify-between gap-2">
-        <StatusToggle expressionId={expression.id} />
+      <div className={`flex items-center gap-2 ${actions ? "justify-between" : "justify-end"}`}>
+        {actions && <StatusToggle expressionId={expression.id} />}
         <FavoriteButton expressionId={expression.id} />
       </div>
     </article>
