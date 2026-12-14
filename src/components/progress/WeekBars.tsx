@@ -40,6 +40,8 @@ export function WeekBars({ week }: { week: Stats["week"] }) {
                 width={BAR_W}
                 height={h}
                 rx={6}
+                className="grow-in"
+                style={{ animationDelay: `${i * 30}ms` }}
                 fill="var(--accent)"
                 stroke="currentColor"
                 strokeWidth={2}

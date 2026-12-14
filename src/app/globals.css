@@ -292,6 +292,20 @@ select {
   background: radial-gradient(circle, var(--flame) 0%, transparent 70%);
   animation: glow-ring 400ms var(--ease-out) both;
 }
+/* Week bars: grow from the baseline once on mount (SVG: scale around the shape's own box). */
+@keyframes grow-in {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+.grow-in {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow-in var(--dur-slow) var(--ease-out) both;
+}
 @keyframes typing-dot {
   0%,
   60%,
