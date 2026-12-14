@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DailyCarousel } from "@/components/learn/DailyCarousel";
 import { IconButton } from "@/components/ui/IconButton";
+import { RollingNumber } from "@/components/ui/RollingNumber";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getExpressions } from "@/content";
 import { useTodayAssignment } from "@/lib/useToday";
@@ -44,7 +45,7 @@ export default function TodayPage() {
   return (
     <section className="flex flex-col gap-4">
       <p data-testid="today-eyebrow" className="text-micro font-semibold uppercase tracking-[0.04em] text-muted">
-        BUGÜN · {learnedToday}/{total} öğrenildi
+        BUGÜN · <RollingNumber value={learnedToday} />/{total} öğrenildi
       </p>
       <DailyCarousel items={items} index={index} onIndexChange={go} />
       <div className="flex items-center justify-between">

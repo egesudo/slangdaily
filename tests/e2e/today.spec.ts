@@ -145,3 +145,12 @@ test("arrow keys from a control inside a slide keep keyboard focus", async ({ pa
   await page.keyboard.press("ArrowRight");
   await expect(page.getByTestId("dot-2")).toHaveAttribute("data-active", "true");
 });
+
+test("counter rolls only when the value changes, not on first render", async ({ page }) => {
+  await page.goto("/");
+  await expect(eyebrow(page)).toContainText("BUGÜN · 0/5");
+  await expect(eyebrow(page).locator(".roll-in")).toHaveCount(0);
+  await page.getByTestId("mark-learned").click();
+  await expect(eyebrow(page)).toContainText("1/5");
+  await expect(eyebrow(page).locator(".roll-in")).toHaveText("1");
+});

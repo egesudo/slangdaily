@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { Settings } from "lucide-react";
+import { useState } from "react";
+import { RollingNumber } from "@/components/ui/RollingNumber";
 import { LogoMark, StreakFlame } from "@/components/icons/BrandIcons";
 import { getAllExpressions } from "@/content";
 import { computeStats } from "@/lib/stats";
@@ -13,23 +15,35 @@ function Streak() {
   const statusMap = useStatusMap();
   const assignments = useAssignments();
   const events = useEvents();
-  if (!statusMap || !assignments || !events) return null;
-  const { streak } = computeStats({
-    contentIds: new Set(getAllExpressions().map((e) => e.id)),
-    statusMap,
-    assignments,
-    events,
-    today,
-  });
-  if (streak === 0) return null;
+  // Glow once per increase while open; the first loaded value never glows.
+  const [seen, setSeen] = useState<{ streak: number | null; glows: number }>({ streak: null, glows: 0 });
+  const streak =
+    statusMap && assignments && events
+      ? computeStats({
+          contentIds: new Set(getAllExpressions().map((e) => e.id)),
+          statusMap,
+          assignments,
+          events,
+          today,
+        }).streak
+      : null;
+  if (streak !== null && streak !== seen.streak) {
+    setSeen({
+      streak,
+      glows: seen.streak !== null && streak > seen.streak ? seen.glows + 1 : seen.glows,
+    });
+  }
+  if (!streak) return null;
   return (
     <span
       data-testid="header-streak"
       aria-label={`Seri: ${streak} gün`}
       className="inline-flex min-h-11 items-center gap-1 text-body font-semibold text-ink"
     >
-      <StreakFlame size={20} />
-      {streak}
+      <span key={seen.glows} className={seen.glows > 0 ? "streak-glow" : "inline-flex"}>
+        <StreakFlame size={20} />
+      </span>
+      <RollingNumber value={streak} />
     </span>
   );
 }

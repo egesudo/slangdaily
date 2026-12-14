@@ -239,6 +239,59 @@ select {
 .anim-slide-up {
   animation: slide-up var(--dur-base) var(--ease-out) both;
 }
+@keyframes roll-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+@keyframes roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.roll-out {
+  animation: roll-out var(--dur-base) var(--ease-out) both;
+}
+.roll-in {
+  animation: roll-in var(--dur-base) var(--ease-out) both;
+}
+/* Streak flame: one soft amber ring + a pop when the streak grows (opacity/transform only). */
+@keyframes glow-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+.streak-glow {
+  position: relative;
+  display: inline-flex;
+}
+.streak-glow > svg {
+  animation: pop var(--dur-slow) var(--ease-spring);
+}
+.streak-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--flame) 0%, transparent 70%);
+  animation: glow-ring 400ms var(--ease-out) both;
+}
 @keyframes typing-dot {
   0%,
   60%,
@@ -434,6 +487,12 @@ select {
   }
   .anim-bubble-in {
     animation-delay: 0ms !important;
+  }
+  @keyframes roll-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: none; } }
+  @keyframes roll-in { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
+  @keyframes glow-ring { from { opacity: 0.5; transform: none; } to { opacity: 0; transform: none; } }
+  .streak-glow > svg {
+    animation: none !important;
   }
   @keyframes slide-up {
     from { opacity: 0; transform: none; }
