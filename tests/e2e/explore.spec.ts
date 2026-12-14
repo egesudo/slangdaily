@@ -19,10 +19,10 @@ test("shows an empty state", async ({ page }) => {
   await expect(page.getByText("Sonuç yok")).toBeVisible();
 });
 
-test("no results shows the search illustration", async ({ page }) => {
+test("no results shows the empty state with Lemu", async ({ page }) => {
   await page.goto("/explore");
   await page.getByTestId("search").fill("zzzzqq");
-  const empty = page.locator('[data-testid=empty-state][data-illustration=search]');
+  const empty = page.locator("[data-testid=empty-state][data-mascot]");
   await expect(empty).toBeVisible();
   await expect(empty).toContainText("Sonuç yok");
 });

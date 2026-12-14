@@ -1,9 +1,11 @@
 "use client";
 
+import { useShowMascot } from "@/components/mascot/hooks";
+import { MascotBubble } from "@/components/mascot/MascotBubble";
 import { StatTile } from "@/components/progress/StatTile";
 import { WeekBars } from "@/components/progress/WeekBars";
 import { getAllExpressions } from "@/content";
-import { computeStats } from "@/lib/stats";
+import { computeStats, streakStatus } from "@/lib/stats";
 import { useToday } from "@/lib/useToday";
 import { useAssignments, useEvents, useStatusMap } from "@/store/hooks";
 
@@ -12,6 +14,7 @@ export default function ProgressPage() {
   const statusMap = useStatusMap();
   const assignments = useAssignments();
   const events = useEvents();
+  const showMascot = useShowMascot();
   if (!statusMap || !assignments || !events) return <div aria-busy="true" />;
 
   const stats = computeStats({
@@ -25,6 +28,18 @@ export default function ProgressPage() {
   return (
     <section className="flex flex-col gap-6">
       <h1 className="font-heading text-h1 font-bold">İlerleme</h1>
+      {showMascot && (
+        <MascotBubble
+          size={72}
+          state={{
+            context: "progress",
+            done: 0,
+            total: 0,
+            streak: stats.streak,
+            streakAtRisk: streakStatus(events, today).atRisk,
+          }}
+        />
+      )}
       <div className="grid grid-cols-2 gap-3">
         <StatTile label="Öğrenilen" value={stats.learnedTotal} testId="stat-learned" />
         <StatTile label="Öğrenilmeyen" value={stats.notLearnedTotal} testId="stat-not-learned" />

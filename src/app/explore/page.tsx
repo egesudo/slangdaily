@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { CategoryFilter } from "@/components/learn/CategoryFilter";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
+import { useShowMascot } from "@/components/mascot/hooks";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonRows } from "@/components/ui/Skeleton";
 import { StaggerList } from "@/components/ui/StaggerList";
@@ -29,6 +30,7 @@ function Explore() {
   const params = useSearchParams();
   const today = useToday();
   const statusMap = useStatusMap();
+  const showMascot = useShowMascot();
   const favorites = useFavorites();
   const assignments = useAssignments();
 
@@ -116,6 +118,7 @@ function Explore() {
           {results.length === 0 ? (
             <EmptyState
               illustration="search"
+              mascot={showMascot === true}
               title="Sonuç yok"
               body="Aramayı ya da filtreleri değiştirmeyi dene."
             />

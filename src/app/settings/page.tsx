@@ -26,6 +26,7 @@ export default function Page() {
   const store = useUserStore();
   const [theme, setTheme] = useState<ThemePref>("system");
   const [autoAdvance, setAutoAdvance] = useState(true);
+  const [showMascot, setShowMascot] = useState(true);
   const [code, setCode] = useState("");
   const [codeSaved, setCodeSaved] = useState(false);
   const [busy, setBusy] = useState<"save" | "download" | "upload" | null>(null);
@@ -36,6 +37,7 @@ export default function Page() {
     // Read after mount (the page is prerendered, localStorage is client-only).
     void Promise.resolve().then(() => setTheme(readThemePref()));
     void store.getSetting<boolean>("autoAdvance").then((v) => setAutoAdvance(v !== false));
+    void store.getSetting<boolean>("showMascot").then((v) => setShowMascot(v !== false));
     void store.getSetting<string>("inviteCode").then((v) => setCode(v ?? ""));
   }, [store]);
 
@@ -53,6 +55,11 @@ export default function Page() {
     } finally {
       setBusy(null);
     }
+  }
+
+  function chooseShowMascot(on: boolean) {
+    setShowMascot(on);
+    void store.setSetting("showMascot", on);
   }
 
   function chooseAutoAdvance(on: boolean) {
@@ -137,6 +144,17 @@ export default function Page() {
             data-testid="auto-advance"
             checked={autoAdvance}
             onChange={(e) => chooseAutoAdvance(e.target.checked)}
+            className="relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-ink bg-surface transition-colors duration-[var(--dur-fast)] checked:bg-accent after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-ink after:transition-transform after:duration-[var(--dur-base)] after:ease-[var(--ease-out)] after:content-[''] checked:after:translate-x-5"
+          />
+        </label>
+        <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-body font-medium">
+          Maskotu göster (Lemu)
+          <input
+            type="checkbox"
+            role="switch"
+            data-testid="show-mascot"
+            checked={showMascot}
+            onChange={(e) => chooseShowMascot(e.target.checked)}
             className="relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-ink bg-surface transition-colors duration-[var(--dur-fast)] checked:bg-accent after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-ink after:transition-transform after:duration-[var(--dur-base)] after:ease-[var(--ease-out)] after:content-[''] checked:after:translate-x-5"
           />
         </label>

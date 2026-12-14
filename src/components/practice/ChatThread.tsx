@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Lemu } from "@/components/mascot/Lemu";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { ChatMessage, Feedback } from "@/practice/types";
@@ -26,6 +27,7 @@ export function ChatThread({
   pending,
   error,
   onRetry,
+  mascot = false,
 }: {
   messages: ChatMessage[];
   feedback: (Feedback | null)[];
@@ -34,6 +36,8 @@ export function ChatThread({
   pending: boolean;
   error: string | null;
   onRetry: () => void;
+  /** Show a small thinking Lemu beside the typing dots. */
+  mascot?: boolean;
 }) {
   // Messages already there when the thread opens (a restored session) stay still; only new ones animate.
   const [restored] = useState(messages.length);
@@ -71,6 +75,7 @@ export function ChatThread({
         >
           <span className="sr-only">Yazıyor…</span>
           <span aria-hidden="true" className="flex items-center gap-1">
+            {mascot && <Lemu mood="thinking" size={32} branch={false} className="-my-2 mr-1" />}
             <span className="typing-dot" />
             <span className="typing-dot" />
             <span className="typing-dot" />

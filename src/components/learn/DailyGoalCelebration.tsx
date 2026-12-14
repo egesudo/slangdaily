@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Celebration } from "@/components/learn/Celebration";
+import { useShowMascot } from "@/components/mascot/hooks";
 import { getAllExpressions, getExpressions } from "@/content";
 import { shouldCelebrate } from "@/lib/celebrate";
 import { computeStats } from "@/lib/stats";
@@ -21,6 +22,7 @@ export function DailyGoalCelebration() {
   const assignments = useAssignments();
   const events = useEvents();
   const [streak, setStreak] = useState<number | null>(null);
+  const showMascot = useShowMascot();
 
   const today = assignment?.date;
   const items = assignment ? getExpressions(assignment.ids) : [];
@@ -58,5 +60,5 @@ export function DailyGoalCelebration() {
   }, [learned, today, total, store]);
 
   if (streak === null) return null;
-  return <Celebration streak={streak} onClose={() => setStreak(null)} />;
+  return <Celebration streak={streak} mascot={showMascot === true} onClose={() => setStreak(null)} />;
 }

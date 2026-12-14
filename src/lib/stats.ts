@@ -24,6 +24,20 @@ export function computeStreak(activeDates: Set<string>, today: string): number {
   return streak;
 }
 
+/** Days with learning or practice activity. */
+export function activeDatesOf(events: UserEvent[]): Set<string> {
+  const days = new Set<string>();
+  for (const e of events) if (e.type === "learned" || e.type === "practice_message") days.add(e.date);
+  return days;
+}
+
+/** Current streak, and whether it ends tonight because today has no activity yet. */
+export function streakStatus(events: UserEvent[], today: string): { streak: number; atRisk: boolean } {
+  const days = activeDatesOf(events);
+  const streak = computeStreak(days, today);
+  return { streak, atRisk: streak > 0 && !days.has(today) };
+}
+
 export interface StatsInput {
   contentIds: Set<string>;
   statusMap: Map<string, StatusState>;

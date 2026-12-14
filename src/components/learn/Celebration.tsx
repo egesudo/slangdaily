@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { CelebrationBadge, StreakFlame } from "@/components/icons/BrandIcons";
+import { Lemu } from "@/components/mascot/Lemu";
 import { Button } from "@/components/ui/Button";
 
 // 12 pieces fanned around the badge; fixed values keep render pure and the burst tidy.
@@ -28,7 +29,16 @@ const PIECES = Array.from({ length: 12 }, (_, i) => {
   };
 });
 
-export function Celebration({ onClose, streak = 1 }: { onClose: () => void; streak?: number }) {
+export function Celebration({
+  onClose,
+  streak = 1,
+  mascot = false,
+}: {
+  onClose: () => void;
+  streak?: number;
+  /** Lemu cheers in place of the badge. */
+  mascot?: boolean;
+}) {
   const button = useRef<HTMLButtonElement>(null);
   const close = useRef(onClose);
   useEffect(() => {
@@ -69,7 +79,7 @@ export function Celebration({ onClose, streak = 1 }: { onClose: () => void; stre
       >
         <div className="relative flex size-24 items-center justify-center text-ink">
           <div className="celebration-badge">
-            <CelebrationBadge size={96} />
+            {mascot ? <Lemu mood="cheer" size={112} /> : <CelebrationBadge size={96} />}
           </div>
           {PIECES.map((p, i) => (
             <span

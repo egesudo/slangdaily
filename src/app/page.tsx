@@ -5,18 +5,23 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DailyCarousel } from "@/components/learn/DailyCarousel";
 import { GoalRing } from "@/components/learn/GoalRing";
+import { useJustIncreased, useShowMascot } from "@/components/mascot/hooks";
+import { MascotBubble } from "@/components/mascot/MascotBubble";
 import { IconButton } from "@/components/ui/IconButton";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { SkeletonBlock } from "@/components/ui/Skeleton";
 import { getExpressions } from "@/content";
+import { streakStatus } from "@/lib/stats";
 import { useTodayAssignment } from "@/lib/useToday";
-import { useStatusMap } from "@/store/hooks";
+import { useEvents, useStatusMap } from "@/store/hooks";
 import { useUserStore } from "@/store/provider";
 
 export default function TodayPage() {
   const store = useUserStore();
   const assignment = useTodayAssignment();
   const statusMap = useStatusMap();
+  const events = useEvents();
+  const showMascot = useShowMascot();
   const [pos, setPos] = useState({ date: "", index: 0 });
 
   const items = assignment ? getExpressions(assignment.ids) : [];
@@ -63,7 +68,10 @@ export default function TodayPage() {
     });
   }, [statusMap, store]);
 
-  if (!assignment || !statusMap) return <SkeletonBlock className="h-[420px]" />;
+  const learnedToday = statusMap ? items.filter((e) => statusMap.get(e.id) === "learned").length : undefined;
+  const justLearned = useJustIncreased(learnedToday);
+
+  if (!assignment || !statusMap || learnedToday === undefined) return <SkeletonBlock className="h-[420px]" />;
 
   if (total === 0) {
     return (
@@ -78,7 +86,8 @@ export default function TodayPage() {
     );
   }
 
-  const learnedToday = items.filter((e) => statusMap.get(e.id) === "learned").length;
+  const streak = events && assignment ? streakStatus(events, assignment.date) : { streak: 0, atRisk: false };
+  const card = items[index];
 
   return (
     <section className="flex flex-col gap-4">
@@ -88,6 +97,20 @@ export default function TodayPage() {
           BUGÜN · <RollingNumber value={learnedToday} />/{total} öğrenildi
         </p>
       </div>
+      {showMascot && (
+        <MascotBubble
+          size={72}
+          tint={card ? `var(--cat-${card.category})` : undefined}
+          state={{
+            context: "today",
+            done: learnedToday,
+            total,
+            streak: streak.streak,
+            streakAtRisk: streak.atRisk,
+            justLearned,
+          }}
+        />
+      )}
       <DailyCarousel items={items} index={index} onIndexChange={go} />
       <div className="flex items-center justify-between">
         <IconButton

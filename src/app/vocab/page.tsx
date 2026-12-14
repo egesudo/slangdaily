@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
 import { FavoriteButton } from "@/components/learn/FavoriteButton";
 import { StatusToggle } from "@/components/learn/StatusToggle";
+import { useShowMascot } from "@/components/mascot/hooks";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonRows } from "@/components/ui/Skeleton";
 import { StaggerList } from "@/components/ui/StaggerList";
@@ -27,6 +28,7 @@ const EMPTY: Record<Tab, { title: string; body: string }> = {
 export default function VocabPage() {
   const today = useToday();
   const statusMap = useStatusMap();
+  const showMascot = useShowMascot();
   const favorites = useFavorites();
   const assignments = useAssignments();
   const [tab, setTab] = useState<Tab>("learned");
@@ -58,7 +60,7 @@ export default function VocabPage() {
       <h1 className="font-heading text-h1 font-bold">Kelimelerim</h1>
       <Segmented label="Liste" options={options} value={tab} onChange={setTab} />
       {items.length === 0 ? (
-        <EmptyState illustration="vocab" title={EMPTY[tab].title} body={EMPTY[tab].body} />
+        <EmptyState illustration="vocab" mascot={showMascot === true} title={EMPTY[tab].title} body={EMPTY[tab].body} />
       ) : (
         <StaggerList played={staggered} setPlayed={setStaggered} as="ul" className="flex flex-col gap-3">
           {items.map((e) => (

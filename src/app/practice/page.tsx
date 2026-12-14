@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { WifiOff } from "lucide-react";
+import { useShowMascot } from "@/components/mascot/hooks";
 import { ChatThread } from "@/components/practice/ChatThread";
 import { ExpressionPicker } from "@/components/practice/ExpressionPicker";
 import { SkeletonRows } from "@/components/ui/Skeleton";
@@ -47,6 +48,7 @@ function Practice() {
   const todayAssignment = useTodayAssignment();
   const statusMap = useStatusMap();
   const assignments = useAssignments();
+  const showMascot = useShowMascot();
 
   const [loaded, setLoaded] = useState(false);
   const [code, setCode] = useState<string | null>(null);
@@ -297,6 +299,7 @@ function Practice() {
         pending={pending}
         error={error}
         onRetry={() => void run(chat)}
+        mascot={showMascot === true}
       />
       {full ? (
         <div className="flex flex-col items-start gap-2">

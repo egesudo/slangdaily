@@ -100,6 +100,8 @@ test("finishing the daily goal celebrates once and persists the day", async ({ p
   const dialog = page.getByTestId("celebration");
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText("Bugünkü hedef tamam!");
+  await expect(dialog.locator("[data-testid=lemu][data-mood=cheer]")).toBeVisible();
+  await expect(page.locator("[data-testid=mascot] [data-testid=lemu]")).toHaveAttribute("data-mood", "cheer");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await page.reload();

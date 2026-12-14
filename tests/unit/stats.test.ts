@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { computeStats, computeStreak } from "@/lib/stats";
+import { computeStats, computeStreak, streakStatus } from "@/lib/stats";
 import type { DailyAssignment, StatusState, UserEvent } from "@/store/db";
 
 const today = "2026-12-13";
@@ -98,5 +98,19 @@ describe("computeStats", () => {
     });
     expect(s.learnedTotal).toBe(1);
     expect(s.notLearnedTotal).toBe(2);
+  });
+});
+
+describe("streakStatus", () => {
+  it("is at risk when active yesterday but not yet today", () => {
+    const events = [ev("learned", "2026-03-09", "a"), ev("learned", "2026-03-08", "b")];
+    expect(streakStatus(events, "2026-03-10")).toEqual({ streak: 2, atRisk: true });
+  });
+  it("is safe once today is active", () => {
+    const events = [ev("learned", "2026-03-09", "a"), ev("practice_message", "2026-03-10")];
+    expect(streakStatus(events, "2026-03-10")).toEqual({ streak: 2, atRisk: false });
+  });
+  it("is not at risk with no streak", () => {
+    expect(streakStatus([ev("practice_session", "2026-03-09")], "2026-03-10")).toEqual({ streak: 0, atRisk: false });
   });
 });
