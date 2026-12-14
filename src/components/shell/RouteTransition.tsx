@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 
 // Counts back/forward navigations (popstate fires before the route renders). A counter,
 // not a flag, so there is nothing to reset and no race with a pending commit.
-const nav = { pops: 0 };
+// `native` is true when the browser already animated it (iOS edge-swipe back).
+const nav = { pops: 0, native: false };
 if (typeof window !== "undefined") {
-  window.addEventListener("popstate", () => {
+  window.addEventListener("popstate", (e) => {
     nav.pops += 1;
+    nav.native = (e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition === true;
   });
 }
 
@@ -17,8 +19,8 @@ function isDetail(pathname: string): boolean {
 }
 
 function transitionFor(pathname: string, pop: boolean): string {
-  if (isDetail(pathname)) return "route-forward";
-  return pop ? "route-back" : "route-enter";
+  if (pop) return nav.native ? "" : "route-back";
+  return isDetail(pathname) ? "route-forward" : "route-enter";
 }
 
 /**

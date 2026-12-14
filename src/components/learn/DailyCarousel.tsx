@@ -63,6 +63,8 @@ export function DailyCarousel({
         else if (e.key === "ArrowLeft" && index > 0) onIndexChange(index - 1);
         else return;
         e.preventDefault();
+        // The slide holding focus is about to become inert: keep focus on the carousel.
+        if (document.activeElement !== e.currentTarget) e.currentTarget.focus({ preventScroll: true });
       }}
       className="flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
@@ -72,7 +74,7 @@ export function DailyCarousel({
           data-slide={i}
           // Off-screen slides stay readable mid-swipe but are not focusable or announced twice.
           {...(i === index ? {} : { inert: true, "aria-hidden": true })}
-          className="w-full shrink-0 snap-center pr-1.5 pb-1.5"
+          className="w-full shrink-0 snap-center snap-always pr-1.5 pb-1.5"
         >
           <ExpressionCard
             expression={e}

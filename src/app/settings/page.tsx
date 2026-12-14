@@ -27,6 +27,7 @@ export default function Page() {
   const [theme, setTheme] = useState<ThemePref>("system");
   const [code, setCode] = useState("");
   const [codeSaved, setCodeSaved] = useState(false);
+  const [busy, setBusy] = useState<"save" | "download" | "upload" | null>(null);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -39,6 +40,17 @@ export default function Page() {
   function chooseTheme(pref: ThemePref) {
     applyTheme(pref);
     setTheme(pref);
+  }
+
+  // Runs one async action with a spinner on its button; ignores taps while one is running.
+  async function withBusy(key: "save" | "download" | "upload", fn: () => Promise<void>) {
+    if (busy) return;
+    setBusy(key);
+    try {
+      await fn();
+    } finally {
+      setBusy(null);
+    }
   }
 
   async function saveCode() {
@@ -125,7 +137,7 @@ export default function Page() {
             className="min-h-11 rounded-button border border-border bg-surface px-3 text-body"
           />
         </label>
-        <Button data-testid="settings-invite-save" onClick={() => void saveCode()}>
+        <Button data-testid="settings-invite-save" loading={busy === "save"} onClick={() => void withBusy("save", saveCode)}>
           {codeSaved ? "Kaydedildi" : "Kaydet"}
         </Button>
       </section>
@@ -137,10 +149,10 @@ export default function Page() {
         <p className="text-small text-muted">
           İlerlemen yalnızca bu cihazda tutulur. Yedek alarak başka cihaza taşıyabilirsin.
         </p>
-        <Button data-testid="backup-download" onClick={() => void download()}>
+        <Button data-testid="backup-download" loading={busy === "download"} onClick={() => void withBusy("download", download)}>
           Yedeği indir
         </Button>
-        <Button data-testid="backup-upload" onClick={() => fileRef.current?.click()}>
+        <Button data-testid="backup-upload" loading={busy === "upload"} onClick={() => fileRef.current?.click()}>
           Yedeği yükle
         </Button>
         <input
@@ -154,7 +166,7 @@ export default function Page() {
           onChange={(e) => {
             const file = e.target.files?.[0];
             e.target.value = "";
-            if (file) void upload(file);
+            if (file) void withBusy("upload", () => upload(file));
           }}
         />
         <div role="status" aria-live="polite" data-testid="settings-message">

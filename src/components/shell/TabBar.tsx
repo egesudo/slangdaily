@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -27,6 +28,16 @@ function isActive(pathname: string, href: string): boolean {
 export function TabBar() {
   const pathname = usePathname();
   const activeIndex = TABS.findIndex((t) => isActive(pathname, t.href));
+  // Remember the last real tab so the hidden pill stays put, and appear without sliding
+  // when coming back from a non-tab route (/settings, /e/*).
+  const [pill, setPill] = useState({ active: activeIndex, last: Math.max(activeIndex, 0), instant: false });
+  if (pill.active !== activeIndex) {
+    setPill({
+      active: activeIndex,
+      last: activeIndex >= 0 ? activeIndex : pill.last,
+      instant: pill.active < 0 && activeIndex >= 0,
+    });
+  }
   return (
     <nav
       aria-label="Ana gezinme"
@@ -38,8 +49,9 @@ export function TabBar() {
           aria-hidden="true"
           data-testid="tab-indicator"
           data-index={activeIndex}
+          data-instant={pill.instant}
           className="tab-indicator pointer-events-none absolute bottom-2 left-2 top-2 rounded-button bg-accent"
-          style={{ ["--i" as string]: Math.max(activeIndex, 0), opacity: activeIndex < 0 ? 0 : 1 }}
+          style={{ ["--i" as string]: pill.active === activeIndex ? pill.last : Math.max(activeIndex, 0), opacity: activeIndex < 0 ? 0 : 1 }}
         />
         {TABS.map(({ id, href, label, Icon }) => {
           const active = isActive(pathname, href);
@@ -49,7 +61,7 @@ export function TabBar() {
                 href={href}
                 data-testid={`tab-${id}`}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-button relative px-1 py-1 text-micro font-semibold transition-colors duration-(--dur-fast) ${
+                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-button relative px-1 py-1 text-micro font-semibold transition-colors duration-(--dur-base) ${
                   active ? "text-on-accent" : "text-muted"
                 }`}
               >

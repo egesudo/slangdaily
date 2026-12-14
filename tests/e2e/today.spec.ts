@@ -82,16 +82,20 @@ test("arrow keys move the carousel", async ({ page }) => {
   await expect(page.getByTestId("dot-0")).toHaveAttribute("data-active", "true");
 });
 
-test("finishing the daily goal celebrates once", async ({ page }) => {
-  await page.goto("/");
-  for (let i = 0; i < 5; i++) {
+async function learnAll(page: import("@playwright/test").Page, count = 5) {
+  for (let i = 0; i < count; i++) {
     await page.getByTestId("mark-learned").click();
     await expect(page.getByTestId("mark-learned")).toHaveAttribute("aria-pressed", "true");
-    if (i < 4) {
+    if (i < count - 1) {
       await page.getByTestId("next-card").click();
       await expect(page.getByTestId(`dot-${i + 1}`)).toHaveAttribute("data-active", "true");
     }
   }
+}
+
+test("finishing the daily goal celebrates once and persists the day", async ({ page }) => {
+  await page.goto("/");
+  await learnAll(page);
   const dialog = page.getByTestId("celebration");
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText("Bugünkü hedef tamam!");
@@ -100,4 +104,44 @@ test("finishing the daily goal celebrates once", async ({ page }) => {
   await page.reload();
   await expect(page.getByTestId("today-eyebrow")).toContainText("5/5");
   await expect(page.getByTestId("celebration")).toHaveCount(0);
+  // Un-mark and re-mark (4 -> 5): only the persisted celebratedDate prevents a second overlay.
+  await page.getByTestId("mark-not-learned").click();
+  await expect(page.getByTestId("today-eyebrow")).toContainText("4/5");
+  await page.getByTestId("mark-learned").click();
+  await expect(page.getByTestId("today-eyebrow")).toContainText("5/5");
+  await page.waitForTimeout(500);
+  await expect(page.getByTestId("celebration")).toHaveCount(0);
+});
+
+test("overlay covers the whole viewport after tab navigation", async ({ page }) => {
+  await page.goto("/explore");
+  await page.getByTestId("tab-today").click();
+  await expect(page.getByTestId("today-eyebrow")).toBeVisible();
+  await learnAll(page);
+  const dialog = page.getByTestId("celebration");
+  await expect(dialog).toBeVisible();
+  const box = await dialog.boundingBox();
+  const vp = page.viewportSize()!;
+  expect(box).toEqual({ x: 0, y: 0, width: vp.width, height: vp.height });
+});
+
+test("celebrates when the 5th card is marked on its detail page", async ({ page }) => {
+  await page.goto("/");
+  await learnAll(page, 4);
+  await page.getByTestId("next-card").click();
+  await expect(page.getByTestId("dot-4")).toHaveAttribute("data-active", "true");
+  await page.getByTestId("card-term").click();
+  await expect(page).toHaveURL(/\/e\//);
+  await page.getByTestId("mark-learned").click();
+  await expect(page.getByTestId("celebration")).toBeVisible();
+});
+
+test("arrow keys from a control inside a slide keep keyboard focus", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("mark-not-learned").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("dot-1")).toHaveAttribute("data-active", "true");
+  await expect(page.getByTestId("daily-carousel")).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("dot-2")).toHaveAttribute("data-active", "true");
 });

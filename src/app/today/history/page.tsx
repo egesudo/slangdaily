@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ExpressionRow } from "@/components/learn/ExpressionRow";
+import { SkeletonRows } from "@/components/ui/Skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getExpressions } from "@/content";
 import { useToday } from "@/lib/useToday";
@@ -19,7 +20,7 @@ function formatDay(key: string): string {
 export default function HistoryPage() {
   const today = useToday();
   const assignments = useAssignments();
-  if (!assignments) return <div aria-busy="true" />;
+  if (!assignments) return <SkeletonRows count={4} />;
   const past = assignments.filter((a) => a.date < today);
 
   return (

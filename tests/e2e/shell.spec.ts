@@ -93,3 +93,35 @@ test.describe("reduced motion", () => {
     expect(t === "none" || t === "matrix(1, 0, 0, 1, 0, 0)").toBe(true);
   });
 });
+
+test("route classes do not leave a transform on main (fill backwards)", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("tab-explore").click();
+  await expect(page.locator("main")).toHaveClass(/route-enter/);
+  await page.waitForTimeout(400);
+  expect(await page.locator("main").evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+});
+
+test("tab pill does not slide in from slot 0 when arriving from a non-tab route", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByTestId("tab-vocab").click();
+  await expect(page.getByTestId("tab-indicator")).toHaveAttribute("data-index", "2");
+  const left = await page.getByTestId("tab-indicator").evaluate((el) => el.getBoundingClientRect().left);
+  const tab = await page.getByTestId("tab-vocab").evaluate((el) => el.getBoundingClientRect().left);
+  // Sampled right after the click: already at (or beside) the vocab slot, not at slot 0.
+  expect(left).toBeGreaterThan(tab - 40);
+});
+
+test("back into a detail route also slides back", async ({ page }) => {
+  await page.goto("/explore");
+  await expect(page.locator(".stagger-in")).toHaveCount(0);
+  await page.locator('[data-testid^="row-"]').first().click();
+  await expect(page).toHaveURL(/\/e\//);
+  const first = page.url();
+  // Related expressions link to another detail page; back from there stays in /e/*.
+  await page.locator('[data-testid^="row-"]').first().click();
+  await expect(page).not.toHaveURL(first);
+  await page.goBack();
+  await expect(page).toHaveURL(first);
+  await expect(page.locator("main")).toHaveClass(/route-back/);
+});

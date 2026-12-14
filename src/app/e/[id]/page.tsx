@@ -41,7 +41,7 @@ export default function ExpressionDetailPage() {
 
   const related = getExpressions(e.relatedIds);
   return (
-    <article className="anim-card-enter flex flex-col gap-6 pb-4">
+    <article className="flex flex-col gap-6 pb-4">
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <CategoryChip category={e.category} />

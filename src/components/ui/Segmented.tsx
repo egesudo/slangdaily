@@ -28,7 +28,7 @@ export function Segmented<T extends string>({
           data-testid={o.testId}
           aria-pressed={o.value === value}
           onClick={() => onChange(o.value)}
-          className={`press min-h-11 min-w-0 flex-1 basis-0 whitespace-nowrap rounded-[8px] px-0.5 text-[12px] font-semibold ${
+          className={`press min-h-11 min-w-0 flex-1 basis-0 overflow-hidden text-ellipsis whitespace-nowrap rounded-[8px] px-0.5 text-micro font-semibold tabular-nums ${
             o.value === value ? "bg-accent text-on-accent" : "text-muted"
           }`}
         >

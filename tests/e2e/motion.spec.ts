@@ -7,11 +7,17 @@ test.describe("reduced motion", () => {
     await page.goto("/explore");
     const row = page.locator('[data-testid^="row-"]').first();
     await expect(row).toBeVisible();
-    const duration = await row.evaluate((el) => {
-      const s = getComputedStyle(el.parentElement!.firstElementChild!);
-      return parseFloat(s.animationDuration);
+    // Inspect while the stagger class is still on the list, so the rule really applies.
+    const info = await page.evaluate(() => {
+      const el = document.querySelector(".stagger-in > *");
+      if (!el) return null;
+      const s = getComputedStyle(el);
+      return { name: s.animationName, duration: parseFloat(s.animationDuration), transform: s.transform };
     });
-    expect(duration).toBeLessThanOrEqual(0.01);
+    expect(info).not.toBeNull();
+    expect(info!.name).toBe("row-in");
+    expect(info!.duration).toBeLessThanOrEqual(0.01);
+    expect(info!.transform === "none" || info!.transform === "matrix(1, 0, 0, 1, 0, 0)").toBe(true);
   });
 });
 

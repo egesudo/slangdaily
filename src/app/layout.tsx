@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { DailyGoalCelebration } from "@/components/learn/DailyGoalCelebration";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { Header } from "@/components/shell/Header";
 import { RouteTransition } from "@/components/shell/RouteTransition";
@@ -57,6 +58,7 @@ export default function RootLayout({
             <RouteTransition>{children}</RouteTransition>
           </div>
           <InstallPrompt />
+          <DailyGoalCelebration />
           <TabBar />
         </StoreProvider>
       </body>

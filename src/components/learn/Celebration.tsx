@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { CelebrationBadge, StreakFlame } from "@/components/icons/BrandIcons";
 import { Button } from "@/components/ui/Button";
 
@@ -52,7 +53,8 @@ export function Celebration({ onClose, streak = 1 }: { onClose: () => void; stre
     };
   }, []);
 
-  return (
+  // Portal: independent of any ancestor transform/stacking context.
+  return createPortal(
     <div
       data-testid="celebration"
       role="dialog"
@@ -99,6 +101,7 @@ export function Celebration({ onClose, streak = 1 }: { onClose: () => void; stre
           Devam
         </Button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
