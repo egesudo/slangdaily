@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { ChatMessage, Feedback } from "@/practice/types";
@@ -34,6 +35,8 @@ export function ChatThread({
   error: string | null;
   onRetry: () => void;
 }) {
+  // Messages already there when the thread opens (a restored session) stay still; only new ones animate.
+  const [restored] = useState(messages.length);
   // One keyed list: the streaming bubble becomes the final message in place
   // (same key), so it neither re-mounts nor replays its enter animation.
   const rows = messages.map((m, i) => ({
@@ -52,7 +55,8 @@ export function ChatThread({
       {rows.map((r) => (
         <div
           key={r.key}
-          className="flex flex-col gap-2"
+          data-restored={r.key < restored ? "true" : undefined}
+          className={`flex flex-col gap-2 ${r.key < restored ? "no-anim" : ""}`}
           aria-live={r.live ? "polite" : undefined}
         >
           <Bubble role={r.role}>{r.text}</Bubble>

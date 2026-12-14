@@ -236,6 +236,12 @@ select {
     transform: none;
   }
 }
+/* Restored chat history: render in place, no enter motion */
+.no-anim .anim-bubble-in,
+.no-anim .anim-slide-up,
+.no-anim .pop {
+  animation: none;
+}
 .anim-slide-up {
   animation: slide-up var(--dur-base) var(--ease-out) both;
 }

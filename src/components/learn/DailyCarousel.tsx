@@ -28,7 +28,9 @@ export function DailyCarousel({
   useEffect(() => {
     const el = ref.current;
     if (!el || !el.clientWidth) return;
-    if (Math.round(el.scrollLeft / el.clientWidth) === index) return;
+    // Compare exact positions, not rounded ones: a smooth scroll still in flight toward another card
+    // must be redirected, or it lands on the old target and the index bounces back.
+    if (Math.abs(el.scrollLeft - index * el.clientWidth) < 2) return;
     target.current = index;
     clearTimeout(timer.current);
     timer.current = setTimeout(() => (target.current = null), 900);

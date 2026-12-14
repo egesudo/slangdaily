@@ -48,6 +48,12 @@ test("free chat streams text, survives reload and counts as practice", async ({ 
   await page.reload();
   await expect(page.getByTestId("thread")).toContainText("hello");
   await expect(page.getByTestId("thread")).toContainText("Hey! What's up?");
+  // restored history renders in place: no enter animation on the old bubbles
+  const animName = await page
+    .getByTestId("msg-user")
+    .first()
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(animName).toBe("none");
 
   await page.getByTestId("tab-progress").click();
   await expect(page.getByTestId("stat-practice")).toHaveText("1");
