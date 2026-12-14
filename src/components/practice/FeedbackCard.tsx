@@ -37,10 +37,10 @@ export function FeedbackCard({
   return (
     <div
       data-testid="feedback"
-      className="anim-bubble flex flex-col gap-2 rounded-card border border-border bg-surface p-4"
+      className="anim-slide-up flex flex-col gap-2 rounded-card border border-border bg-surface p-4"
     >
       <p className="inline-flex items-center gap-2 font-heading text-body-lg font-semibold">
-        <Icon size={20} aria-hidden="true" />
+        <Icon size={20} className="pop" aria-hidden="true" />
         {label}
       </p>
       {feedback.whatWorked && <Row title="İyi olan" text={feedback.whatWorked} />}

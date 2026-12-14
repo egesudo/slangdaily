@@ -143,3 +143,37 @@ test("a rejected invite code asks for a new one", async ({ page }) => {
   await expect(page.getByTestId("invite-input")).toBeVisible();
   await expect(page.getByText("Davet kodu geçersiz")).toBeVisible();
 });
+
+test("typing indicator shows three dots; bubbles enter once and are never re-mounted", async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>((r) => (release = r));
+  await page.route("**/api/practice", async (route) => {
+    await gate;
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ reply: "Nice one!", feedback: null }),
+    });
+  });
+  await page.goto("/practice");
+  await saveCode(page);
+  await page.getByTestId("mode-free").click();
+  await page.getByTestId("chat-input").fill("hello");
+  await page.getByTestId("chat-send").click();
+
+  const typing = page.getByTestId("typing");
+  await expect(typing).toBeVisible();
+  await expect(typing.locator(".typing-dot")).toHaveCount(3);
+  await expect(typing).toContainText("Yazıyor…");
+
+  const user = page.getByTestId("msg-user");
+  await expect(user).toHaveClass(/anim-bubble-in/);
+  const handle = await user.elementHandle();
+  await handle!.evaluate((el) => el.setAttribute("data-marker", "same"));
+
+  release();
+  const assistant = page.getByTestId("msg-assistant");
+  await expect(assistant).toHaveClass(/anim-bubble-in/);
+  await expect(typing).toHaveCount(0);
+  await expect(page.locator('[data-testid="msg-user"][data-marker="same"]')).toHaveCount(1);
+});

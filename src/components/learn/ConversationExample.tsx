@@ -17,7 +17,7 @@ export function ConversationExample({
               key={i}
               className={`max-w-[85%] rounded-card border border-border px-3 py-2 text-body ${
                 a ? "self-start bg-surface" : "self-end bg-border"
-              } ${animate ? "anim-bubble" : ""}`}
+              } ${animate ? `anim-bubble-in ${a ? "from-left" : "from-right"}` : ""}`}
               style={animate ? { animationDelay: `${i * 80}ms` } : undefined}
             >
               <span className="sr-only">{line.speaker}: </span>
