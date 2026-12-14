@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { CategoryDot } from "@/components/ui/CategoryChip";
+import { CategoryBadge } from "@/components/ui/CategoryChip";
 import { Chip } from "@/components/ui/Chip";
-import type { Expression } from "@/content/schema";
+import { CATEGORY_LABELS_TR, type Expression } from "@/content/schema";
 import { useStatusMap } from "@/store/hooks";
 
 export function ExpressionRow({ expression }: { expression: Expression }) {
@@ -15,7 +15,8 @@ export function ExpressionRow({ expression }: { expression: Expression }) {
       data-testid={`row-${expression.id}`}
       className="flex min-h-11 items-center gap-3 rounded-card border border-border bg-surface px-3 py-3"
     >
-      <CategoryDot category={expression.category} />
+      <CategoryBadge category={expression.category} />
+      <span className="sr-only">{CATEGORY_LABELS_TR[expression.category]}: </span>
       <span className="min-w-0 flex-1">
         <span className="block font-heading text-body-lg font-semibold">{expression.term}</span>
         <span className="block text-small text-muted">{expression.meaningTr}</span>

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { CategoryDot } from "@/components/ui/CategoryChip";
+import { CategoryBadge } from "@/components/ui/CategoryChip";
 import { getAllExpressions, getExpressions } from "@/content";
 import { searchExpressions } from "@/lib/search";
 import { orderPickerCandidates } from "@/practice/targets";
@@ -59,7 +59,7 @@ export function ExpressionPicker({
               onClick={() => onPick(e.id)}
               className="flex min-h-11 w-full items-center gap-3 rounded-card border border-border bg-surface px-3 py-2 text-left"
             >
-              <CategoryDot category={e.category} />
+              <CategoryBadge category={e.category} />
               <span className="flex flex-col">
                 <span className="font-heading text-body-lg font-semibold">{e.term}</span>
                 <span className="text-small text-muted">{e.meaningTr}</span>

@@ -13,12 +13,17 @@ export const CATEGORY_BG: Record<Category, string> = {
   sentences: "bg-cat-sentences",
 };
 
-export function CategoryDot({ category }: { category: Category }) {
+/** Category colour as a filled round badge with an ink icon (never a coloured stroke on the surface). */
+export function CategoryBadge({ category, size = 20 }: { category: Category; size?: number }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-block size-3 shrink-0 rounded-full border border-ink ${CATEGORY_BG[category]}`}
-    />
+      data-testid={`cat-badge-${category}`}
+      style={{ width: size, height: size }}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full text-cat-ink shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] ${CATEGORY_BG[category]}`}
+    >
+      <CategoryIcon category={category} size={Math.round(size * 0.62)} />
+    </span>
   );
 }
 

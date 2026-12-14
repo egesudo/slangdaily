@@ -10,7 +10,7 @@ import { InviteCodeForm } from "@/components/practice/InviteCodeForm";
 import { MessageInput } from "@/components/practice/MessageInput";
 import { ModePicker } from "@/components/practice/ModePicker";
 import { Button } from "@/components/ui/Button";
-import { CategoryDot } from "@/components/ui/CategoryChip";
+import { CategoryBadge } from "@/components/ui/CategoryChip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getAllExpressions, getExpression } from "@/content";
 import { localDateKey } from "@/lib/dates";
@@ -282,7 +282,7 @@ function Practice() {
           data-testid="target"
           className="flex items-center gap-3 rounded-card border border-border bg-surface px-3 py-2"
         >
-          <CategoryDot category={target.category} />
+          <CategoryBadge category={target.category} />
           <span className="flex flex-col">
             <span className="font-heading text-body-lg font-semibold">{target.term}</span>
             <span className="text-small text-muted">{target.meaningTr}</span>
