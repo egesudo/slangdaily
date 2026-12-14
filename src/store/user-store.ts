@@ -24,6 +24,7 @@ export interface UserStore {
   getStatusMap(): Promise<Map<string, StatusState>>;
   setStatus(id: string, state: StatusState, now?: Date): Promise<void>;
   getFavorites(): Promise<Set<string>>;
+  listFavorites(): Promise<FavoriteRecord[]>;
   toggleFavorite(id: string): Promise<boolean>;
   getAssignment(date: string): Promise<DailyAssignment | undefined>;
   saveAssignment(date: string, ids: string[], now?: Date): Promise<void>;
@@ -70,6 +71,10 @@ export class DexieUserStore implements UserStore {
   async getFavorites() {
     const rows = await this.db.favorites.toArray();
     return new Set(rows.map((r) => r.expressionId));
+  }
+
+  async listFavorites() {
+    return this.db.favorites.toArray();
   }
 
   async toggleFavorite(id: string) {
