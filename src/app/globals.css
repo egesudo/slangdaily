@@ -11,6 +11,8 @@
   --accent: #c6f432;
   --on-accent: #111111;
   --accent-text: #446b00;
+  /* Goal ring arc: acid lime vanishes on the light track, so light uses a deeper green (4:1 on bg) */
+  --ring-progress: #558a00;
   --danger: #c62828;
   --on-danger: #ffffff;
   --block-shadow: #111111;
@@ -26,6 +28,7 @@
   --accent: #c6f432;
   --on-accent: #111111;
   --accent-text: #c6f432;
+  --ring-progress: #c6f432;
   --danger: #ff6b6b;
   --on-danger: #111111;
   --block-shadow: #000000;

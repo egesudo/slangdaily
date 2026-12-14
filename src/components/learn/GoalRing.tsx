@@ -31,7 +31,7 @@ export function GoalRing({ done, total }: { done: number; total: number }) {
           cx={SIZE / 2}
           cy={SIZE / 2}
           r={R}
-          stroke="var(--accent)"
+          stroke="var(--ring-progress)"
           strokeLinecap="round"
           style={{ strokeDasharray: C, strokeDashoffset: C * (1 - ratio) }}
         />
