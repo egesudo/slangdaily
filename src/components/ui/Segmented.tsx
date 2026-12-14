@@ -31,7 +31,7 @@ export function Segmented<T extends string>({
           aria-pressed={o.value === value}
           aria-label={o.count !== undefined ? `${o.label}, ${o.count}` : undefined}
           onClick={() => onChange(o.value)}
-          className={`press inline-flex min-h-11 min-w-0 flex-1 basis-0 items-center justify-center gap-1 rounded-[8px] px-1 text-[13px] font-semibold ${
+          className={`press inline-flex min-h-11 min-w-0 flex-auto items-center justify-center gap-1 rounded-[8px] px-2 text-[13px] font-semibold ${
             o.value === value ? "bg-accent text-on-accent" : "text-muted"
           }`}
         >

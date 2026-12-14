@@ -64,7 +64,7 @@ export function CategoryFilter({
                 <span
                   data-testid="cat-check"
                   aria-hidden="true"
-                  className="anim-check-pop inline-flex size-[22px] shrink-0 items-center justify-center rounded-full bg-ink text-bg"
+                  className="anim-check-pop inline-flex size-[22px] shrink-0 items-center justify-center rounded-full bg-cat-ink text-white"
                 >
                   <Check size={14} strokeWidth={3} />
                 </span>
